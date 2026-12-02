@@ -496,3 +496,12 @@ b, strong { font-stretch: 100%; }
 /* Phones: keep the first screen calm; string lights only on larger screens. */
 @media (max-width: 640px) { .lights { display: none; } }
 @media (max-width: 400px) { .callbar a { font-size: .9rem !important; } .season-bar { font-size: .82rem; } }
+
+/* Uniform honeycomb (Frank, Dec 2 2026): every dark section, page top and the footer get the same beehive
+   as the booking sections: thin yellow hexagons fading in from the bottom-left corner. Light bands stay plain. */
+.blueprint { background-image: none; }
+:is(.band:not(.on-paper):not(.on-white), .page-hero, .foot, .hero) { position: relative; isolation: isolate; }
+:is(.band:not(.on-paper):not(.on-white), .page-hero, .foot, .hero)::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='27.713' height='48' viewBox='0 0 27.713 48'%3E%3Cpath d='M13.856 0L27.713 8V24L13.856 32L0 24V8ZM13.856 32V48' fill='none' stroke='%23F2C230' stroke-opacity='.16' stroke-width='.8'/%3E%3C/svg%3E");
+  background-size: 55px 96px; background-position: 0 100%; opacity: 1; filter: none;
+  -webkit-mask-image: radial-gradient(ellipse 55% 80% at 0% 100%, #000 0%, transparent 75%); mask-image: radial-gradient(ellipse 55% 80% at 0% 100%, #000 0%, transparent 75%); }
