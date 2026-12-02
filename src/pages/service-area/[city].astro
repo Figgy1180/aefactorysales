@@ -119,7 +119,7 @@ const service = {
       <div class="stack">
         <h2 class="h2">Book a free site visit <span class="y">in {a.city}</span></h2>
         <p class="lede">We measure, bring samples and quote on site. Email follows within 24 hours.</p>
-        <p class="muted" style="color:var(--paper-2)">Also serving {others.map((o, i) => <>{i ? ' and ' : ''}<a href={`/service-area/${o.slug}/`} style="color:var(--paper-ink)">{o.label}</a></>)}, and the rest of <a href="/service-area/" style="color:var(--paper-ink)">greater Houston</a>.</p>
+        <p class="muted" style="color:var(--paper-2)">Also serving {others.map((o, i) => <>{i ? ', ' : ''}<a href={`/service-area/${o.slug}/`} style="color:var(--paper-ink)">{o.label}</a></>)}, and the rest of <a href="/service-area/" style="color:var(--paper-ink)">greater Houston</a>.</p>
         {nearby.length > 0 && <p class="muted" style="color:var(--paper-2)">Near {a.city}, we also install in {nearby.join(', ')}.</p>}
       </div>
       <div class="ca-card"><QuoteForm id={`${a.slug}-book`} source={`City page: ${a.label}`} compact /></div>
@@ -139,7 +139,7 @@ const service = {
   .ca-facts dt { font-family: var(--mono); font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--yellow); }
   .ca-facts dd { margin: 4px 0 0; color: var(--ink-2); }
   .ca-hoa { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
-  .ca-hoa li { border-top: 2px solid var(--yellow); padding-top: 12px; display: grid; gap: 4px; min-width: 0; }
+  .ca-hoa li { border-top: 2px solid var(--yellow); padding-top: 12px; display: grid; gap: 4px; align-content: start; min-width: 0; }
   .ca-hoa span { color: var(--ink-2); }
   .ca-card { background: var(--honey); color: var(--ink); padding: 26px; border-top: 6px solid var(--yellow); }
   .ca-card :global(a) { color: var(--yellow); }
