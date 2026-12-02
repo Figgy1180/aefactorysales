@@ -35,20 +35,20 @@ const faq: QA[] = [
   { q: 'Is the design visit really free?', a: 'Yes. We measure every opening, design the layout with you and go over your quote on site, then email it within 24 hours. No cost, no obligation.' },
   { q: 'What will it cost?', a: 'From $24 to $56 per sq ft of opening, installed, before sales tax, depending on the system. Locks, ramps and doggy doors ($200) are extra. Financing is available through HFS Financial and Acorn Finance, subject to approval; AE is not a lender.' },
   { q: 'Is a 3-season room air-conditioned?', a: 'No. It shelters you from wind, rain and glare but is not insulated. You can add a portable or mini-split unit, and closed panels help hold the cool air in.' },
-  { q: 'Can you help with my HOA?', a: 'Yes. We provide drawings and product specs for your application. Approval is up to your HOA.' },
+  { q: 'Can you help with my HOA?', a: 'Yes. We provide the whole packet: drawings, product specs, color and tint samples, photos of past jobs and our written warranty. Approval is up to your HOA.' },
 ];
 ---
 <Base
-  title="Patio Enclosures in Houston | AE Factory Sales"
-  description="See screens or a 3-season room on a photo of your own patio, then book a free design visit. Made in our Houston factory, installed by our own crew."
+  title="Custom Metal Patio Enclosures & Screens in Houston | AE"
+  description="Custom metal screens and polycarbonate 3-season rooms for your existing patio, made to measure in our Houston factory and installed by our own crew."
 >
   <!-- Hero: the visualizer is the showcase -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="kicker"><span class="hexdot" aria-hidden="true"></span>Made and installed in Houston</p>
-        <h1 id="hero-title" class="display">Screens and 3‑season rooms <span class="y">for your covered patio</span></h1>
-        <p class="sub">See them on a photo of your own patio first. It takes about a minute.</p>
+        <h1 id="hero-title" class="display">Custom metal patio enclosures, <span class="y">built in Houston</span></h1>
+        <p class="sub">Folding screens and 3-season rooms for your covered patio or pergola. See them on a photo of your own patio first; it takes about a minute.</p>
       </div>
       <figure class="hero-viz">
         <RevealSlider id="viz-reveal" eager closed={vizShot} open={vizBefore} alt="Brick patio in Richmond, TX" words={{ closed: 'With AE', open: 'Your photo', closedAlt: 'Visualizer preview: Hexfold screens drawn onto a photo of a brick patio', openAlt: 'The same brick patio photo before the preview', range: 'Drag to compare the patio photo with and without the visualizer preview', mid: 'Comparing before and after' }} />
@@ -83,7 +83,7 @@ const faq: QA[] = [
     <div class="wrap">
       <div class="sec-head">
         <h2 id="sys-title" class="h2">Five systems, <span class="y">mixed to fit</span></h2>
-        <p class="lede">Choose per opening. Every frame is heat-welded, in Night Gray or Bright White.</p>
+        <p class="lede">Every enclosure is cut to your patio&apos;s exact measurements and assembled in our Houston factory, not a kit off a shelf. Heat-welded, metal-reinforced frames in Night Gray or Bright White. Choose a system per opening.</p>
       </div>
       <ul class="sys-grid">
         {systems.map((s) => { const p = byId(s.id); return (

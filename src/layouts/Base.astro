@@ -27,7 +27,7 @@ const OG_PHOTOS: Record<string, string> = {
   '/patio-enclosures/clearfold/': 'photos/showroom-polycarbonate-smoke', '/patio-enclosures/hybrid/': 'renders/hybrid-concept',
   '/patio-screens/hexfold/': 'photos/hexfold-patio-closed', '/patio-screens/fixed-screen/': 'photos/fixed-screen-doors-closed', '/patio-enclosures/': 'projects/p36/4-inside-open', '/patio-screens/pet-resistant/': 'projects/p34/5-inside-seating', '/patio-screens/garage/': 'projects/p4/3-right-bays',
   '/pricing/': 'projects/p35/2-long-side', '/projects/': 'projects/p36/2-outside-open', '/why-ae/': 'photos/factory-cnc',
-  '/how-we-build/': 'photos/factory-angle', '/showroom/': 'photos/showroom-room-interior', '/learn/': 'photos/hexfold-handle-mesh', '/compare/': 'projects/p14/3-long-side-open',
+  '/how-we-build/': 'photos/factory-angle', '/showroom/': 'photos/showroom-polycarbonate-smoke', '/learn/': 'photos/hexfold-handle-mesh', '/compare/': 'projects/p14/3-long-side-open',
   '/faq/': 'projects/p6/2-outside-closed', '/free-quote/': 'projects/p34/5-inside-seating', '/book-visit/': 'projects/p34/5-inside-seating', '/service-area/': 'projects/p6/4-wide', '/guides/': 'photos/gabled-opening-screens', '/reviews/': 'photos/screened-patio-room-corner',
   '/guides/folding-vs-motorized-patio-screens/': 'photos/hexfold-handle',
   '/guides/polycarbonate-vs-glass-patio-enclosure-cost/': 'photos/brick-home-screened-patio',
@@ -69,7 +69,24 @@ const business = {
   sameAs: [SITE.googleProfileUrl, 'https://www.youtube.com/@AEFactorySales', SITE.youtubeFold],
   geo: { '@type': 'GeoCoordinates', latitude: SITE.geo.lat, longitude: SITE.geo.lng },
   hasMap: SITE.googleProfileUrl,
-  knowsAbout: ['Patio enclosures', 'Retractable patio screens', 'Polycarbonate 3-season rooms', 'Stainless steel screens', 'Garage screens'],
+  knowsAbout: ['Custom patio enclosures', 'Custom metal patio screens', 'Folding aluminum patio screens', 'Stainless steel patio screens', 'Polycarbonate 3-season enclosures', 'Garage screens'],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Custom patio enclosures for existing patios and pergolas',
+    itemListElement: [
+      { '@type': 'OfferCatalog', name: 'Custom metal patio screens', itemListElement: [
+        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Fixed Screen: custom stainless steel patio screens', url: `${SITE.url}/patio-screens/fixed-screen/` } },
+        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Hexfold: folding aluminum patio screens', url: `${SITE.url}/patio-screens/hexfold/` } },
+      ] },
+      { '@type': 'OfferCatalog', name: '3-season polycarbonate patio enclosures', itemListElement: [
+        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Clearfixed: fixed polycarbonate 3-season enclosure', url: `${SITE.url}/patio-enclosures/clearfixed/` } },
+        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Clearfold: folding polycarbonate 3-season enclosure', url: `${SITE.url}/patio-enclosures/clearfold/` } },
+      ] },
+      { '@type': 'OfferCatalog', name: 'Polycarbonate and screen patio enclosures', itemListElement: [
+        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Hybrid: polycarbonate panels and aluminum screens in one', url: `${SITE.url}/patio-enclosures/hybrid/` } },
+      ] },
+    ],
+  },
 };
 
 const breadcrumb = crumbs.length

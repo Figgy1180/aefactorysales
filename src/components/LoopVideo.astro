@@ -1,0 +1,31 @@
+---
+// Short muted looping clip with a poster and a pause button (WCAG 2.2.2).
+// Autoplays unless the visitor prefers reduced motion. Files live in public/video/loops/.
+interface Props { name: string; label: string; width: number; height: number; class?: string; eager?: boolean }
+const { name, label, width, height, class: cls = '', eager = false } = Astro.props;
+---
+<div class={`loop ${cls}`} data-loop>
+  <video src={`/video/loops/${name}.mp4`} poster={`/video/loops/${name}.jpg`} width={width} height={height} muted loop playsinline preload={eager ? 'auto' : 'metadata'} aria-label={label}></video>
+  <button type="button" class="loop-btn" aria-pressed="false" data-loop-btn><span class="loop-ico" aria-hidden="true"></span><span class="sr-only">Pause video</span></button>
+</div>
+<script>
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('[data-loop]').forEach((w) => {
+    const v = w.querySelector('video')!;
+    const b = w.querySelector<HTMLButtonElement>('[data-loop-btn]')!;
+    const label = b.querySelector('.sr-only')!;
+    const set = (playing: boolean) => { w.classList.toggle('paused', !playing); b.setAttribute('aria-pressed', String(!playing)); label.textContent = playing ? 'Pause video' : 'Play video'; };
+    b.addEventListener('click', () => { if (v.paused) { v.play().catch(() => {}); set(true); } else { v.pause(); set(false); } });
+    if (reduce) { set(false); return; }
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (w.classList.contains('paused')) return; if (e.isIntersecting) v.play().catch(() => set(false)); else v.pause(); }), { threshold: 0.2 });
+    io.observe(w); set(true);
+  });
+</script>
+<style>
+  .loop { position: relative; }
+  .loop video { display: block; width: 100%; height: auto; background: var(--honey); }
+  .loop-btn { position: absolute; right: 10px; bottom: 10px; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--yellow); background: rgba(20,18,16,.78); color: var(--yellow); display: grid; place-items: center; cursor: pointer; }
+  .loop-btn:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+  .loop-ico { width: 14px; height: 16px; border-left: 4px solid currentColor; border-right: 4px solid currentColor; box-sizing: border-box; }
+  .loop.paused .loop-ico { width: 0; height: 0; border-left: 13px solid currentColor; border-right: 0; border-top: 8px solid transparent; border-bottom: 8px solid transparent; margin-left: 4px; }
+</style>

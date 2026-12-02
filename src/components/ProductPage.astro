@@ -57,6 +57,7 @@ const medium = SIZES[1];
         <h1 class="display">{h1[0]} <span class="y">{h1[1]}</span></h1>
         <p class="sub">{p.blurb}</p>
         <p class="pp-price">From ${p.msrp} per sq ft of opening, installed</p>
+        <p class="pp-made">Custom-made for your patio in our Houston factory: cut to your measurements, heat-welded, then assembled and tested before it ships. Not a kit.</p>
         <div class="actions"><a class="btn" href={`/patio-visualizer/?sys=${id}`}>See it on my patio</a><a class="btn btn-line" href="#book">Book free design visit</a></div>
       </div>
       {Astro.slots.has('media') ? <slot name="media" /> : (
@@ -137,6 +138,7 @@ const medium = SIZES[1];
   .others { margin-top: 14px; color: var(--ink-2); }
   .others a { color: var(--yellow); font-weight: 600; }
   .pp-price { font-family: var(--mono); font-weight: 600; color: var(--ink-2); margin: 0; }
+  .pp-made { margin: 0; color: var(--ink-2); max-width: 46ch; font-size: .98rem; }
   .video-frame video { aspect-ratio: 9 / 16; max-height: 560px; width: auto; max-width: 100%; margin-inline: auto; display: block; background: var(--honey); }
   .video-frame { justify-self: center; }
   .fit { display: grid; gap: 20px; }
