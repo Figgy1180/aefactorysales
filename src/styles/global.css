@@ -26,9 +26,10 @@
   --radius: 6px;
   --line: rgba(242, 194, 48, 0.4);
   --grid: rgba(242, 194, 48, 0.07);
-  /* Honeycomb background tile (pointy-top hexagons, thin yellow lines). Replaces the square blueprint grid. */
-  --honeycomb-lg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='27.713' height='48' viewBox='0 0 27.713 48'%3E%3Cpath d='M13.856 0L27.713 8V24L13.856 32L0 24V8ZM13.856 32V48' fill='none' stroke='%23F2C230' stroke-opacity='.5' stroke-width='.6'/%3E%3C/svg%3E");
-  --honeycomb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='27.713' height='48' viewBox='0 0 27.713 48'%3E%3Cpath d='M13.856 0L27.713 8V24L13.856 32L0 24V8ZM13.856 32V48' fill='none' stroke='%23F2C230' stroke-opacity='.11' stroke-width='1'/%3E%3C/svg%3E");
+  /* One honeycomb for the whole site: same size and line weight everywhere. Yellow on dark bands, gold on light bands. */
+  --hive-size: 55.43px 96px;
+  --hive-on-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='27.713' height='48' viewBox='0 0 27.713 48'%3E%3Cpath d='M13.856 0L27.713 8V24L13.856 32L0 24V8ZM13.856 32V48' fill='none' stroke='%23F2C230' stroke-opacity='.16' stroke-width='.8'/%3E%3C/svg%3E");
+  --hive-on-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='27.713' height='48' viewBox='0 0 27.713 48'%3E%3Cpath d='M13.856 0L27.713 8V24L13.856 32L0 24V8ZM13.856 32V48' fill='none' stroke='%23B8901A' stroke-opacity='.3' stroke-width='.8'/%3E%3C/svg%3E");
 
   /* type */
   --font: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
@@ -103,10 +104,6 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--font-head); text-wrap: balance; l
 .band-tight { padding-block: clamp(40px, 6vw, 64px); }
 .on-paper { background: var(--cream); color: var(--paper-ink); }
 .raised { background: var(--honey-2); }
-.blueprint {
-  background-image: var(--honeycomb);
-  background-size: 34.64px 60px;
-}
 .stack { display: grid; gap: 18px; align-content: start; }
 .stack-lg { display: grid; gap: 28px; align-content: start; }
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
@@ -424,14 +421,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 }
 .tbl thead th.num { font-family: var(--mono); font-size: 0.74rem !important; font-weight: 600; font-stretch: 100%; }
 
-/* Beehive accent: a larger honeycomb that fades in from one corner of a band. Decorative only. */
-.hive { position: relative; isolation: isolate; }
-.hive::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .32;
-  background-image: var(--honeycomb-lg); background-size: 83px 144px;
-  -webkit-mask-image: radial-gradient(ellipse 55% 75% at 100% 0%, #000 0%, transparent 72%);
-  mask-image: radial-gradient(ellipse 55% 75% at 100% 0%, #000 0%, transparent 72%); }
-.hive-left::before { -webkit-mask-image: radial-gradient(ellipse 55% 75% at 0% 100%, #000 0%, transparent 72%); mask-image: radial-gradient(ellipse 55% 75% at 0% 100%, #000 0%, transparent 72%); }
-.on-paper.hive::before { opacity: .14; filter: brightness(.35); }
 
 /* 2026-11 refresh: one type system. Condensed all-caps headings retired; small mono labels stay uppercase as accents. */
 h1, h2, h3, h4, legend, .btn, .brand b, .faq summary, .facts caption, .facts-label, .foot h2, .foot-cta b, .callbar a, .callbar button { text-transform: none !important; font-stretch: 100% !important; }
@@ -464,12 +453,6 @@ b, strong { font-stretch: 100%; }
 .hexlist li { position: relative; padding-left: 26px; }
 .hexlist li::before { content: ""; position: absolute; left: 2px; top: .38em; width: 12px; height: 14px; background: var(--yellow); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
 .on-white .hexlist li::before, .on-paper .hexlist li::before { background: #C9A227; }
-/* faint honeycomb, cropped into a corner so it never turns into wallpaper */
-.hive-corner, .hive-light, .hive-dark { position: relative; isolation: isolate; }
-.hive-corner::before, .hive-light::before, .hive-dark::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='27.713' height='48' viewBox='0 0 27.713 48'%3E%3Cpath d='M13.856 0L27.713 8V24L13.856 32L0 24V8ZM13.856 32V48' fill='none' stroke='%23B8901A' stroke-opacity='.42' stroke-width='.7'/%3E%3C/svg%3E");
-  background-size: 55px 96px; opacity: .55;
-  -webkit-mask-image: radial-gradient(ellipse 45% 75% at 100% 0%, #000 0%, transparent 72%); mask-image: radial-gradient(ellipse 45% 75% at 100% 0%, #000 0%, transparent 72%); }
 .hive-dark::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='27.713' height='48' viewBox='0 0 27.713 48'%3E%3Cpath d='M13.856 0L27.713 8V24L13.856 32L0 24V8ZM13.856 32V48' fill='none' stroke='%23F2C230' stroke-opacity='.16' stroke-width='.8'/%3E%3C/svg%3E"); opacity: 1;
   -webkit-mask-image: radial-gradient(ellipse 55% 80% at 0% 100%, #000 0%, transparent 75%); mask-image: radial-gradient(ellipse 55% 80% at 0% 100%, #000 0%, transparent 75%); }
 .hex-num { display: inline-grid; place-items: center; width: 40px; height: 46px; background: var(--yellow); color: var(--honey); font-family: var(--font-head); font-weight: 800; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
@@ -496,3 +479,22 @@ b, strong { font-stretch: 100%; }
 /* Phones: keep the first screen calm; string lights only on larger screens. */
 @media (max-width: 640px) { .lights { display: none; } }
 @media (max-width: 400px) { .callbar a { font-size: .9rem !important; } .season-bar { font-size: .82rem; } }
+
+/* Honeycomb system (one pattern, one size, used on every page).
+   Always behind the content, strongest on the left and fading out to the right, so the top right stays clear. */
+.blueprint, .hive, .hive-dark, .hive-corner, .hive-light { position: relative; isolation: isolate; }
+.blueprint::before, .hive::before, .hive-dark::before, .hive-corner::before, .hive-light::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: var(--hive-on-dark); background-size: var(--hive-size); background-position: center top; }
+:is(.on-paper, .on-white, .hive-light, .hive-corner)::before { background-image: var(--hive-on-light); }
+:is(.blueprint, .hive, .hive-dark, .hive-corner, .hive-light)::before {
+  -webkit-mask-image: radial-gradient(ellipse 80% 130% at 0% 75%, #000 0%, #000 20%, transparent 78%);
+  mask-image: radial-gradient(ellipse 80% 130% at 0% 75%, #000 0%, #000 20%, transparent 78%); }
+.corner-art { z-index: -1; }
+
+/* Footer social icons: yellow hexagons, same bee theme */
+.foot .social { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-direction: row; gap: 10px; }
+.social a { position: relative; isolation: isolate; width: 40px; height: 46px; display: grid; place-items: center; color: var(--honey); }
+.social a::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--yellow); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+.social a:hover::before { background: #fff; }
+.social a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }

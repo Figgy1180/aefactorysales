@@ -156,7 +156,6 @@ const cf = byId('clearfixed'), cfo = byId('clearfold');
       </div>
       <div class="fit">
         <div><h3>Good fit</h3><ul class="ticks"><li>Wind, rain and glare</li><li>Spring, fall and most of winter</li><li>Opening up on nice days</li></ul></div>
-        <div><h3>Not for</h3><ul class="crosses"><li>An insulated or air-conditioned room</li><li>A storm or hurricane shelter</li></ul></div>
         <p class="muted">You can add AC, and closed panels help hold it in.</p>
       </div>
     </div>
@@ -214,10 +213,9 @@ const cf = byId('clearfixed'), cfo = byId('clearfold');
   .pp-price { font-family: var(--mono); font-weight: 600; color: var(--ink-2); margin: 0; }
   .fit { display: grid; gap: 20px; }
   .fit h3 { font-family: var(--font-head); font-size: 1.15rem; margin-bottom: 8px; }
-  .ticks, .crosses { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-  .ticks li, .crosses li { position: relative; padding-left: 28px; }
+  .ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .ticks li { position: relative; padding-left: 28px; }
   .ticks li::before { content: ""; position: absolute; left: 2px; top: .4em; width: 14px; height: 8px; border-left: 2.5px solid var(--yellow); border-bottom: 2.5px solid var(--yellow); transform: rotate(-45deg); }
-  .crosses li::before { content: "\00D7"; position: absolute; left: 3px; top: -.15em; font-size: 1.3rem; font-weight: 700; color: var(--ink-2); }
   .book-card { background: var(--honey-2); color: var(--ink); padding: 26px; border-radius: 12px; border: 1px solid rgba(251, 245, 236, .08); border-top: 3px solid var(--yellow); box-shadow: var(--shadow); }
   .book-card :global(.fine) { color: var(--ink-2); }
   @media (max-width: 820px) { .room-grid { grid-template-columns: minmax(0, 1fr); } }

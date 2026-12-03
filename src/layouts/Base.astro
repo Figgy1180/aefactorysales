@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { SITE, NAV, PRODUCT_MENU, CITIES } from '../data/site';
+import { SITE, NAV, PRODUCT_MENU, CITIES, SOCIAL } from '../data/site';
 import { getImage } from 'astro:assets';
 import { HOLIDAY, LOGO, FAVICON, LOGO_H } from '../data/season';
 import type { ImageMetadata } from 'astro';
@@ -66,7 +66,7 @@ const business = {
     addressCountry: 'US',
   },
   areaServed: CITIES.map((c) => ({ '@type': 'City', name: `${c}, TX` })),
-  sameAs: [SITE.googleProfileUrl, 'https://www.youtube.com/@AEFactorySales', SITE.youtubeFold],
+  sameAs: [SITE.googleProfileUrl, ...SOCIAL.map((x) => x.href), SITE.youtubeFold],
   geo: { '@type': 'GeoCoordinates', latitude: SITE.geo.lat, longitude: SITE.geo.lng },
   hasMap: SITE.googleProfileUrl,
   knowsAbout: ['Patio enclosures', 'Retractable patio screens', 'Polycarbonate 3-season rooms', 'Stainless steel screens', 'Garage screens'],
@@ -196,6 +196,9 @@ const onBooking = Astro.url.pathname.startsWith('/book-visit');
               <a href={`mailto:${SITE.email}`}>{SITE.email}</a><br />
               {SITE.hours}
             </address>
+            <ul class="social" aria-label="AE Factory Sales on social media">
+              {SOCIAL.map((x) => <li><a href={x.href} rel="noopener" target="_blank" aria-label={`${x.name} (opens in a new tab)`}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d={x.icon} fill="currentColor" /></svg></a></li>)}
+            </ul>
           </div>
           <div>
             <h2>Systems</h2>

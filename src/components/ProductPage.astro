@@ -17,11 +17,10 @@ interface Props {
   id: 'clearfixed' | 'clearfold' | 'hybrid' | 'hexfold' | 'fixed';
   title: string; description: string; h1: [string, string];
   img: ImageMetadata; alt: string; caption: string;
-  fit: string[]; notFor?: string[]; faq: QA[]; schemaExtra?: Record<string, unknown>;
+  fit: string[]; faq: QA[]; schemaExtra?: Record<string, unknown>;
 }
 const { id, title, description, h1, img, alt, caption, fit, faq } = Astro.props;
 const screens = id === 'hexfold' || id === 'fixed';
-const notFor = Astro.props.notFor ?? (screens ? ['Keeping out wind and rain', 'Guaranteed pet containment'] : ['An insulated or air-conditioned room', 'A storm or hurricane shelter']);
 const p = byId(id);
 const family = (screens ? ['hexfold', 'fixed'] : ['clearfixed', 'clearfold', 'hybrid']).map(byId);
 const moves = { clearfixed: 'stays in place', clearfold: 'folds by hand', hybrid: 'folds by hand', hexfold: 'folds by hand', fixed: 'stays in place' } as Record<string, string>;
@@ -106,7 +105,6 @@ const medium = SIZES[1];
       </div>
       <div class="fit">
         <div><h3>Good fit</h3><ul class="ticks">{fit.map((f) => <li>{f}</li>)}</ul></div>
-        <div><h3>Not for</h3><ul class="crosses">{notFor.map((f) => <li>{f}</li>)}</ul></div>
         {!screens && <p class="muted">You can add AC, and closed panels help hold it in.</p>}
       </div>
     </div>
@@ -141,10 +139,9 @@ const medium = SIZES[1];
   .video-frame { justify-self: center; }
   .fit { display: grid; gap: 20px; }
   .fit h3 { font-family: var(--font-head); font-size: 1.15rem; margin-bottom: 8px; }
-  .ticks, .crosses { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-  .ticks li, .crosses li { position: relative; padding-left: 28px; }
+  .ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .ticks li { position: relative; padding-left: 28px; }
   .ticks li::before { content: ""; position: absolute; left: 2px; top: .4em; width: 14px; height: 8px; border-left: 2.5px solid var(--yellow); border-bottom: 2.5px solid var(--yellow); transform: rotate(-45deg); }
-  .crosses li::before { content: "\00D7"; position: absolute; left: 3px; top: -.15em; font-size: 1.3rem; font-weight: 700; color: var(--ink-2); }
   .book-card { background: var(--honey-2); color: var(--ink); padding: 26px; border-radius: 12px; border: 1px solid rgba(251, 245, 236, .08); border-top: 3px solid var(--yellow); box-shadow: var(--shadow); }
   .book-card :global(.fine) { color: var(--ink-2); }
 </style>

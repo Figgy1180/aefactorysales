@@ -21,8 +21,9 @@ export const SITE = {
   founded: '2022',
   updated: 'November 2026',
   hours: 'Showroom open 9 am to 5 pm, 7 days a week, by appointment only. Call first to book.',
-  // Paste the short review link from Google Business Profile (Home > Ask for reviews), e.g. https://g.page/r/XXXX/review
-  googleReviewUrl: '',
+  // Google "write a review" link, built from the Business Profile's place ID (opens the review box directly).
+  // A g.page/r/…/review short link from "Ask for reviews" works the same and can replace it.
+  googleReviewUrl: 'https://search.google.com/local/writereview?placeid=ChIJ510x1Bq3QIYRFXxveDPO0GE',
   // Public Google Business Profile (verified, listed as "AE Factory Sales", Patio enclosure supplier).
   googleProfileUrl: 'https://www.google.com/maps?cid=7048360137294052373',
   // YouTube link for the fold-away video (paste the Shorts or watch URL). Empty hides the link.
@@ -368,4 +369,13 @@ export const NAV = [
   { href: '/patio-visualizer/', label: 'Visualizer' },
   { href: '/why-ae/', label: 'Why AE' },
   { href: '/learn/', label: 'Learn' },
+];
+
+// Public social profiles (footer icons + schema sameAs). Add Yelp once its public page link is confirmed.
+export const SOCIAL: { name: string; href: string; icon: string }[] = [
+  { name: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61597018014656', icon: 'M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.2-.6.6-.6z' },
+  { name: 'YouTube', href: 'https://www.youtube.com/@AEFactorySales', icon: 'M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1c.3-1.2.4-2.5.4-3.8s-.1-2.6-.4-3.8zM10 15V9l5.2 3z' },
+  { name: 'Instagram', href: 'https://www.instagram.com/aefactorysales/', icon: 'M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zM17.3 5.6a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zM7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 1.8A3.7 3.7 0 0 0 3.8 7.5v9a3.7 3.7 0 0 0 3.7 3.7h9a3.7 3.7 0 0 0 3.7-3.7v-9a3.7 3.7 0 0 0-3.7-3.7z' },
+  { name: 'TikTok', href: 'https://www.tiktok.com/@aefactorysales', icon: 'M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.3 6.3 0 1 0 5.3 6.2V8.6a7.7 7.7 0 0 0 4.4 1.4V6.7a4.4 4.4 0 0 1-4.4-4.4z' },
+  { name: 'Nextdoor', href: 'https://nextdoor.com/page/ae-factory-sales-houston-tx', icon: 'M12 3 2 11h3v9h5v-6h4v6h5v-9h3z' },
 ];

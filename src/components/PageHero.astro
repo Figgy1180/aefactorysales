@@ -1,10 +1,8 @@
 ---
-import CornerArt from './CornerArt.astro';
 interface Props { crumbs: { name: string; href: string }[] }
 const { crumbs } = Astro.props;
 ---
 <section class="page-hero blueprint">
-  <CornerArt />
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb">
       <ol>
