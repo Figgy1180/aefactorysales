@@ -1,5 +1,5 @@
 ---
-// Seven real projects (one tile each, no repeats) plus one tile for stainless screen doors.
+// Seven real projects (one tile each, no repeats) plus one tile for retractable screen doors.
 import { Image } from 'astro:assets';
 import { PROJECTS, photos, altFor, fit } from '../data/projects';
 import doors from '../assets/photos/fixed-screen-doors-closed.jpg';
@@ -27,8 +27,8 @@ const tiles = pick.map((t) => {
     </a>
   ))}
   <a class="tile wide" href="/patio-screens/fixed-screen/">
-    <Image src={doors} widths={fit([480, 800, 1200], doors)} sizes="(max-width: 760px) 100vw, 580px" alt="French doors with AE stainless steel screen doors closed" loading="lazy" />
-    <span class="cap"><b>Stainless steel screen doors</b><span>Fixed Screen</span></span>
+    <Image src={doors} widths={fit([480, 800, 1200], doors)} sizes="(max-width: 760px) 100vw, 580px" alt="French doors with AE retractable screen doors closed" loading="lazy" />
+    <span class="cap"><b>Retractable screen doors</b><span>Houston, TX</span></span>
   </a>
 </div>
 

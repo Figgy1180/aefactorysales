@@ -15,14 +15,14 @@ import clearfixedPhoto from '../assets/photos/clearfixed-polycarbonate-panels.jp
 import hybridRender from '../assets/renders/hybrid-concept.jpg';
 import pcDoors from '../assets/projects/p37/3-inside-doors-closed.jpg';
 import hexClosed from '../assets/photos/hexfold-patio-closed.jpg';
-import fixedDoors from '../assets/photos/fixed-screen-doors-closed.jpg';
+import fixedPanels from '../assets/photos/fixed-screen-gable-panels.jpg';
 
 const review = REVIEWS[0];
 const short = (t: string) => (t.split('. ').length > 2 ? t.split('. ').slice(0, 2).join('. ') + '. …' : t);
 
 const screens = [
   { id: 'hexfold', line: 'Aluminum mesh that folds away. Up to 20 ft, no posts.', img: hexClosed, alt: 'Brick Houston patio closed in with Hexfold folding screens' },
-  { id: 'fixed', line: '304 stainless mesh, standard. Our lowest price.', img: fixedDoors, alt: 'Fixed Screen panels with screen doors on a Houston patio' },
+  { id: 'fixed', line: '304 stainless mesh, standard. Our lowest price.', img: fixedPanels, alt: 'Three Fixed Screen panels on a Houston patio room, furniture visible behind the mesh' },
 ];
 const rooms = [
   { id: 'clearfixed', line: 'Fixed tinted panels for wind, rain and cool days.', img: clearfixedPhoto, alt: 'Clearfixed tinted polycarbonate panels' },
@@ -55,8 +55,11 @@ const V = (n: string) => `/video/loops/${n}`;
         </div>
       </div>
       <figure class="hero-viz">
-        <RevealSlider id="hero-reveal" eager closed={heroClosed} open={heroOpen} alt="Freestanding patio room in Houston, built and installed by AE" />
-        <figcaption>A real AE install in Houston, digitally cleaned up (yard items and power lines removed). Drag to fold the screens open.</figcaption>
+        <div class="hero-frame">
+          <RevealSlider id="hero-reveal" eager closed={heroClosed} open={heroOpen} alt="Freestanding patio room in Houston, built and installed by AE (photo retouched to remove yard items and power lines)" />
+          <span class="retouch">Retouched photo</span>
+        </div>
+        <figcaption>Custom made to last in Houston.</figcaption>
       </figure>
     </div>
   </section>
@@ -64,9 +67,9 @@ const V = (n: string) => `/video/loops/${n}`;
   <!-- 2. Three proof points -->
   <section class="proof" aria-label="Why AE">
     <ul class="wrap proof-list">
-      <li><span class="hex-ic" aria-hidden="true"></span><b>Our factory, our crew</b><span>Made in Houston, installed by us. Never subcontracted.</span></li>
-      <li><span class="hex-ic" aria-hidden="true"></span><b>Opens by hand</b><span>No motors to fail. Works in a power outage.</span></li>
-      <li><span class="hex-ic" aria-hidden="true"></span><b>Lifetime frame warranty</b><span>Plus 5 years on parts.</span></li>
+      <li><a href="/how-we-build/"><span class="hex-ic" aria-hidden="true"></span><b>Our factory, our crew <span class="arr" aria-hidden="true">→</span></b><span>Made in Houston, installed by us. Never subcontracted.</span></a></li>
+      <li><a href="/learn/#systems"><span class="hex-ic" aria-hidden="true"></span><b>Opens by hand <span class="arr" aria-hidden="true">→</span></b><span>No motors to fail. Works in a power outage.</span></a></li>
+      <li><a href="/why-ae/#warranty"><span class="hex-ic" aria-hidden="true"></span><b>Lifetime frame warranty <span class="arr" aria-hidden="true">→</span></b><span>Plus 5 years on parts.</span></a></li>
     </ul>
   </section>
 
@@ -85,7 +88,7 @@ const V = (n: string) => `/video/loops/${n}`;
   <!-- 4. Five systems, open layout -->
   <section class="band hive-dark" id="systems" aria-labelledby="sys-title">
     <div class="wrap">
-      <h2 id="sys-title" class="h2 sec-title">Pick screens, a 3-season room, <span class="y">or both.</span></h2>
+      <h2 id="sys-title" class="h2 sec-title">Pick screens, a 3&#8209;season room, <span class="y">or both.</span></h2>
       <div class="sys-groups">
         <div>
           <p class="group-label">Screens <span>Breeze in, bugs out</span></p>
@@ -189,7 +192,7 @@ const V = (n: string) => `/video/loops/${n}`;
 
 <style>
   .btn-big { font-size: 1.06rem; min-height: 54px; padding: 0 26px; }
-  .sec-title { max-width: 22ch; margin-bottom: clamp(28px, 4vw, 48px); }
+  .sec-title { max-width: none; text-wrap: balance; margin-bottom: clamp(28px, 4vw, 48px); }
 
   /* hero */
   .hero { overflow: hidden; background: var(--honey); padding-block: clamp(40px, 7vw, 96px); border-bottom: 1px solid rgba(242, 194, 48, .3); }
@@ -198,18 +201,23 @@ const V = (n: string) => `/video/loops/${n}`;
   .hero-copy .display { font-size: clamp(2.3rem, 5vw, 4.2rem); line-height: 1.02; max-width: 13ch; }
   .hero-copy .sub { font-size: 1.15rem; color: var(--ink-2); max-width: 34ch; margin: 0; }
   .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
-  .hero-cta .btn-line { color: var(--ink); border-color: var(--line); }
   .hero-viz { margin: 0; }
+  .hero-frame { position: relative; }
+  .retouch { position: absolute; right: 12px; bottom: 12px; z-index: 2; font-family: var(--mono); font-size: .7rem; background: rgba(36, 28, 22, .78); color: var(--ink); padding: 3px 8px; border-radius: 4px; pointer-events: none; }
   .hero-viz :global(.reveal) { aspect-ratio: 32 / 19; border-radius: 14px; border-width: 2px; box-shadow: 0 24px 60px rgba(0, 0, 0, .35); }
   .hero-viz figcaption { margin-top: 12px; font-family: var(--mono); font-size: .8rem; color: var(--ink-2); }
 
   /* proof points: open, no boxes */
-  .proof { background: var(--honey); padding-block: clamp(36px, 5vw, 64px); }
+  .proof { background: var(--honey); padding-block: clamp(24px, 3.5vw, 44px); }
   .proof-list { list-style: none; margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 56px); }
-  .proof-list li { display: grid; gap: 6px; align-content: start; }
+  .proof-list a { display: grid; grid-template-columns: 22px minmax(0, 1fr); column-gap: 12px; row-gap: 4px; align-items: center; align-content: start; color: var(--ink); text-decoration: none; padding: 6px 0; }
+  .proof-list a > span:not(.hex-ic) { grid-column: 2; }
   .proof-list b { font-family: var(--font-head); font-size: 1.25rem; }
-  .proof-list span:not(.hex-ic) { color: var(--ink-2); }
-  .hex-ic { width: 26px; height: 30px; background: var(--yellow); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); margin-bottom: 6px; }
+  .proof-list a > span:not(.hex-ic) { color: var(--ink-2); }
+  .proof-list .arr { color: var(--yellow); display: inline-block; transition: transform .2s; }
+  .proof-list a:hover b, .proof-list a:focus-visible b { color: var(--yellow); }
+  .proof-list a:hover .arr { transform: translateX(4px); }
+  .hex-ic { width: 20px; height: 23px; background: var(--yellow); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
 
   /* factory film band */
   .film { position: relative; min-height: clamp(420px, 56vw, 640px); display: grid; align-items: center; overflow: hidden; color: #fff; }
@@ -277,7 +285,9 @@ const V = (n: string) => `/video/loops/${n}`;
     .hero-viz { order: -1; }
   }
   @media (max-width: 640px) {
-    .proof-list { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+    .proof-list { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .proof-list li + li { border-top: 1px solid rgba(242, 194, 48, .18); }
+    .proof-list a { padding: 18px 0; }
     .sys-list, .sys-list.three { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
     .sys :global(img) { aspect-ratio: 1 / 1; }
   }

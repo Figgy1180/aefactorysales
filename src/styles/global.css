@@ -123,8 +123,8 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--font-head); text-wrap: balance; l
   cursor: pointer;
 }
 .btn:hover { background: var(--yellow-hi); border-color: var(--yellow-hi); color: var(--honey); box-shadow: 0 4px 14px rgba(242, 194, 48, .28); }
-.btn-line { background: transparent; color: var(--yellow); }
-.btn-line:hover { background: rgba(242, 194, 48, 0.12); color: var(--yellow); }
+.btn-line { background: rgba(242, 194, 48, 0.08); color: var(--yellow); border: 2px solid var(--yellow); font-weight: 700; }
+.btn-line:hover { background: rgba(242, 194, 48, 0.18); color: var(--yellow); box-shadow: none; }
 .on-paper .btn-line { color: var(--paper-ink); border-color: var(--paper-ink); }
 .on-paper .btn-line:hover { background: rgba(46, 33, 24, 0.08); color: var(--paper-ink); }
 .btn[disabled] { opacity: 0.45; cursor: not-allowed; }
