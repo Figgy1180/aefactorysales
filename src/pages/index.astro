@@ -14,14 +14,14 @@ import heroOpen from '../assets/hero/gable-front-open.jpg';
 import clearfixedPhoto from '../assets/photos/clearfixed-polycarbonate-panels.jpg';
 import hybridRender from '../assets/renders/hybrid-concept.jpg';
 import pcDoors from '../assets/projects/p37/3-inside-doors-closed.jpg';
-import hexClosed from '../assets/photos/hexfold-patio-closed.jpg';
+import hexGable from '../assets/photos/gabled-opening-screens.jpg';
 import fixedPanels from '../assets/photos/fixed-screen-gable-panels.jpg';
 
 const review = REVIEWS[0];
 const short = (t: string) => (t.split('. ').length > 2 ? t.split('. ').slice(0, 2).join('. ') + '. …' : t);
 
 const screens = [
-  { id: 'hexfold', line: 'Aluminum mesh that folds away. Up to 20 ft, no posts.', img: hexClosed, alt: 'Brick Houston patio closed in with Hexfold folding screens' },
+  { id: 'hexfold', line: 'Aluminum mesh that folds away. Up to 20 ft, no posts.', img: hexGable, alt: 'Gabled Houston patio opening closed in with Hexfold folding screens' },
   { id: 'fixed', line: '304 stainless mesh, standard. Our lowest price.', img: fixedPanels, alt: 'Three Fixed Screen panels on a Houston patio room, furniture visible behind the mesh' },
 ];
 const rooms = [
@@ -46,9 +46,7 @@ const V = (n: string) => `/video/loops/${n}`;
   <section class="hero blueprint" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="kicker"><span class="hexdot" aria-hidden="true"></span>Made and installed in Houston</p>
         <h1 id="hero-title" class="display">Keep the bugs out. <span class="y">Let the breeze in.</span></h1>
-        <p class="sub">Screens and 3-season rooms built in our Houston factory and installed by our own crew.</p>
         <div class="hero-cta">
           <a class="btn btn-big" href="#book">Book free design visit</a>
           <a class="btn btn-big btn-line" href="/patio-visualizer/">See it on my patio</a>
@@ -59,7 +57,7 @@ const V = (n: string) => `/video/loops/${n}`;
           <RevealSlider id="hero-reveal" eager closed={heroClosed} open={heroOpen} alt="Freestanding patio room in Houston, built and installed by AE (photo retouched to remove yard items and power lines)" />
           <span class="retouch">Retouched photo</span>
         </div>
-        <figcaption>Custom made to last in Houston.</figcaption>
+        <figcaption class="viz-cap"><span class="kicker"><span class="hexdot" aria-hidden="true"></span>Made and installed in Houston</span><span class="sub">Screens and 3-season rooms built in our Houston factory and installed by our own crew.</span></figcaption>
       </figure>
     </div>
   </section>
@@ -95,7 +93,7 @@ const V = (n: string) => `/video/loops/${n}`;
           <ul class="sys-list">
             {screens.map((s) => { const p = byId(s.id); return (
               <li><a class="sys" href={p.href}>
-                <Image src={s.img} alt={s.alt} widths={[400, 700]} sizes="(max-width: 640px) 50vw, (max-width: 1000px) 40vw, 300px" loading="lazy" />
+                <Image src={s.img} alt={s.alt} widths={[400, 700]} sizes="(max-width: 640px) 112px, (max-width: 1000px) 40vw, 300px" loading="lazy" />
                 <span class="sys-name">{p.name}</span>
                 <span class="sys-price">From ${p.msrp}/sq ft installed</span>
                 <span class="sys-line">{s.line}</span>
@@ -108,7 +106,7 @@ const V = (n: string) => `/video/loops/${n}`;
           <ul class="sys-list three">
             {rooms.map((s) => { const p = byId(s.id); return (
               <li><a class="sys" href={p.href}>
-                <span class="sys-img"><Image src={s.img} alt={s.alt} widths={[400, 700]} sizes="(max-width: 640px) 50vw, (max-width: 1000px) 30vw, 260px" loading="lazy" />{s.render && <span class="render-tag">Render</span>}</span>
+                <span class="sys-img"><Image src={s.img} alt={s.alt} widths={[400, 700]} sizes="(max-width: 640px) 112px, (max-width: 1000px) 30vw, 260px" loading="lazy" />{s.render && <span class="render-tag">Render</span>}</span>
                 <span class="sys-name">{p.name}</span>
                 <span class="sys-price">From ${p.msrp}/sq ft installed</span>
                 <span class="sys-line">{s.line}</span>
@@ -122,7 +120,7 @@ const V = (n: string) => `/video/loops/${n}`;
   </section>
 
   <!-- 5. How we build: four short loops -->
-  <section class="band on-white" aria-labelledby="build-title">
+  <section class="band build" aria-labelledby="build-title">
     <div class="wrap">
       <h2 id="build-title" class="h2 sec-title">Built to last, <span class="y">one frame at a time.</span></h2>
       <ul class="loops">
@@ -191,6 +189,7 @@ const V = (n: string) => `/video/loops/${n}`;
 </script>
 
 <style>
+  :global(.foot-cta) { display: none; }
   .btn-big { font-size: 1.06rem; min-height: 54px; padding: 0 26px; }
   .sec-title { max-width: none; text-wrap: balance; margin-bottom: clamp(28px, 4vw, 48px); }
 
@@ -205,7 +204,8 @@ const V = (n: string) => `/video/loops/${n}`;
   .hero-frame { position: relative; }
   .retouch { position: absolute; right: 12px; bottom: 12px; z-index: 2; font-family: var(--mono); font-size: .7rem; background: rgba(36, 28, 22, .78); color: var(--ink); padding: 3px 8px; border-radius: 4px; pointer-events: none; }
   .hero-viz :global(.reveal) { aspect-ratio: 32 / 19; border-radius: 14px; border-width: 2px; box-shadow: 0 24px 60px rgba(0, 0, 0, .35); }
-  .hero-viz figcaption { margin-top: 12px; font-family: var(--mono); font-size: .8rem; color: var(--ink-2); }
+  .viz-cap { margin-top: 16px; display: grid; gap: 8px; }
+  .viz-cap .sub { font-size: 1.05rem; color: var(--ink-2); max-width: 52ch; }
 
   /* proof points: open, no boxes */
   .proof { background: var(--honey); padding-block: clamp(24px, 3.5vw, 44px); }
@@ -241,7 +241,7 @@ const V = (n: string) => `/video/loops/${n}`;
   .sys:hover :global(img) { transform: scale(1.03); }
   .sys-name { margin-top: 10px; font-family: var(--font-head); font-weight: 800; font-size: 1.25rem; }
   .sys:hover .sys-name { color: var(--yellow); }
-  .sys-price { font-family: var(--mono); font-size: .85rem; color: var(--yellow); }
+  .sys-price { font-weight: 700; font-size: .95rem; color: var(--yellow); }
   .sys-line { color: var(--ink-2); font-size: .95rem; }
   .sys-foot { margin: clamp(24px, 3vw, 36px) 0 0; }
   .sys-foot a { color: var(--yellow); font-weight: 700; display: inline-block; padding-block: 12px; }
@@ -250,9 +250,9 @@ const V = (n: string) => `/video/loops/${n}`;
   .loops { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
   .loops li { display: grid; gap: 6px; align-content: start; }
   .loops video { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; background: #2e2621; margin-bottom: 10px; }
-  .on-white .sec-title .y { color: #93700F; }
   .loops b { font-family: var(--font-head); font-size: 1.15rem; }
-  .loops span { color: var(--paper-2); font-size: .95rem; }
+  .loops span { color: var(--ink-2); font-size: .95rem; }
+  .build { background: var(--honey-2); border-block: 1px solid rgba(242, 194, 48, .18); }
 
   .row-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: clamp(24px, 3vw, 40px); }
   .quote { margin: 40px 0 0; padding: 0 0 0 22px; border-left: 3px solid var(--yellow); max-width: 52em; }
@@ -282,13 +282,21 @@ const V = (n: string) => `/video/loops/${n}`;
   }
   @media (max-width: 900px) {
     .hero-grid, .book-grid { grid-template-columns: minmax(0, 1fr); }
-    .hero-viz { order: -1; }
   }
   @media (max-width: 640px) {
+    .hero { padding-block: 28px 32px; }
+    .hero-copy { gap: 16px; }
+    .hero-cta { flex-direction: column; }
+    .hero-cta .btn { width: 100%; }
+    .film-shade { background: linear-gradient(180deg, rgba(36, 28, 22, .55) 0%, rgba(36, 28, 22, .9) 60%, rgba(36, 28, 22, .95) 100%); }
+    .film { align-items: end; }
+    .sys-list, .sys-list.three { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .sys { grid-template-columns: 112px minmax(0, 1fr); column-gap: 14px; row-gap: 2px; align-items: start; }
+    .sys > :global(img), .sys > .sys-img { grid-row: 1 / span 3; }
+    .sys :global(img) { aspect-ratio: 1 / 1; }
+    .sys-name { margin-top: 0; }
     .proof-list { grid-template-columns: minmax(0, 1fr); gap: 0; }
     .proof-list li + li { border-top: 1px solid rgba(242, 194, 48, .18); }
     .proof-list a { padding: 18px 0; }
-    .sys-list, .sys-list.three { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
-    .sys :global(img) { aspect-ratio: 1 / 1; }
   }
 </style>
