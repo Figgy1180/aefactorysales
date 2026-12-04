@@ -287,18 +287,18 @@ const V = (n: string) => `/video/loops/${n}`;
   }
   @media (max-width: 640px) {
     /* Phone hero: the slider fills the screen and the headline sits on the photo */
-    .hero { padding-block: 0 32px; }
+    .hero { padding-block: 14px 32px; }
     .hero-grid { position: relative; row-gap: 0; }
-    .hero-copy { position: absolute; z-index: 4; top: 0; left: 0; right: 0; padding: 28px var(--gutter-r) 0 var(--gutter); gap: 10px; pointer-events: none; }
+    .hero-copy { position: absolute; z-index: 4; top: 0; left: 0; right: 0; padding: 22px 18px 0 18px; gap: 10px; pointer-events: none; }
     .hero-copy .display { font-size: clamp(2.1rem, 9.5vw, 2.7rem); text-shadow: 0 2px 14px rgba(0, 0, 0, .45); }
     .hero-cta { display: none; }
     .hero-link { display: inline-block; justify-self: start; pointer-events: auto; padding-block: 6px; color: var(--yellow); font-weight: 700; font-size: 1.05rem; text-decoration: none; text-shadow: 0 1px 8px rgba(0, 0, 0, .6); }
     .hero-link span { display: inline-block; transition: transform .2s; }
     .hero-link:hover span { transform: translateX(4px); }
-    .hero-frame { margin-inline: calc(50% - 50vw); }
-    .hero-frame::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 48%; z-index: 3; pointer-events: none; background: linear-gradient(180deg, rgba(30, 22, 16, .88) 0%, rgba(30, 22, 16, .55) 55%, rgba(30, 22, 16, 0) 100%); }
-    .hero-viz :global(.reveal) { aspect-ratio: auto; height: calc(100svh - 128px); min-height: 460px; max-height: 760px; border: 0; border-radius: 0; box-shadow: none; }
-    .hero-viz :global(.reveal img) { object-position: 50% 60%; }
+    .hero-frame { margin-inline: 0; }
+    .hero-frame::after { content: ""; position: absolute; inset: 0 0 auto 0; border-radius: 14px 14px 0 0; height: 48%; z-index: 3; pointer-events: none; background: linear-gradient(180deg, rgba(30, 22, 16, .88) 0%, rgba(30, 22, 16, .55) 55%, rgba(30, 22, 16, 0) 100%); }
+    .hero-viz :global(.reveal) { aspect-ratio: auto; height: calc((100svh - 128px) * .82); min-height: 420px; max-height: 640px; border: 0; border-radius: 14px; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
+    .hero-viz :global(.reveal img) { object-position: 83% 60%; }
     .hero-viz :global(.r-tag) { display: none; }
     .retouch { font-size: .6rem; padding: 2px 6px; right: 8px; bottom: 8px; opacity: .85; }
     .viz-cap { margin-top: 16px; gap: 6px; }
