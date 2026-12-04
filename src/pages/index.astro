@@ -51,6 +51,7 @@ const V = (n: string) => `/video/loops/${n}`;
           <a class="btn btn-big" href="#book">Book free design visit</a>
           <a class="btn btn-big btn-line" href="/patio-visualizer/">See it on my patio</a>
         </div>
+        <a class="hero-link" href="/patio-visualizer/">See it on your own patio <span aria-hidden="true">→</span></a>
       </div>
       <figure class="hero-viz">
         <div class="hero-frame">
@@ -204,6 +205,7 @@ const V = (n: string) => `/video/loops/${n}`;
   .hero-frame { position: relative; }
   .retouch { position: absolute; right: 12px; bottom: 12px; z-index: 2; font-family: var(--mono); font-size: .7rem; background: rgba(36, 28, 22, .78); color: var(--ink); padding: 3px 8px; border-radius: 4px; pointer-events: none; }
   .hero-viz :global(.reveal) { aspect-ratio: 32 / 19; border-radius: 14px; border-width: 2px; box-shadow: 0 24px 60px rgba(0, 0, 0, .35); }
+  .hero-link { display: none; }
   .viz-cap { margin-top: 16px; display: grid; gap: 8px; }
   .viz-cap .sub { font-size: 1.05rem; color: var(--ink-2); max-width: 52ch; }
 
@@ -284,10 +286,25 @@ const V = (n: string) => `/video/loops/${n}`;
     .hero-grid, .book-grid { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 640px) {
-    .hero { padding-block: 28px 32px; }
-    .hero-copy { gap: 16px; }
-    .hero-cta { flex-direction: column; }
-    .hero-cta .btn { width: 100%; }
+    /* Phone hero: the slider fills the screen and the headline sits on the photo */
+    .hero { padding-block: 0 32px; }
+    .hero-grid { position: relative; row-gap: 0; }
+    .hero-copy { position: absolute; z-index: 4; top: 0; left: 0; right: 0; padding: 28px var(--gutter-r) 0 var(--gutter); gap: 10px; pointer-events: none; }
+    .hero-copy .display { font-size: clamp(2.1rem, 9.5vw, 2.7rem); text-shadow: 0 2px 14px rgba(0, 0, 0, .45); }
+    .hero-cta { display: none; }
+    .hero-link { display: inline-block; justify-self: start; pointer-events: auto; padding-block: 6px; color: var(--yellow); font-weight: 700; font-size: 1.05rem; text-decoration: none; text-shadow: 0 1px 8px rgba(0, 0, 0, .6); }
+    .hero-link span { display: inline-block; transition: transform .2s; }
+    .hero-link:hover span { transform: translateX(4px); }
+    .hero-frame { margin-inline: calc(50% - 50vw); }
+    .hero-frame::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 48%; z-index: 3; pointer-events: none; background: linear-gradient(180deg, rgba(30, 22, 16, .88) 0%, rgba(30, 22, 16, .55) 55%, rgba(30, 22, 16, 0) 100%); }
+    .hero-viz :global(.reveal) { aspect-ratio: auto; height: calc(100svh - 128px); min-height: 460px; max-height: 760px; border: 0; border-radius: 0; box-shadow: none; }
+    .hero-viz :global(.reveal img) { object-position: 50% 60%; }
+    .hero-viz :global(.r-tag) { display: none; }
+    .retouch { font-size: .6rem; padding: 2px 6px; right: 8px; bottom: 8px; opacity: .85; }
+    .viz-cap { margin-top: 16px; gap: 6px; }
+    .viz-cap .kicker { font-size: .62rem; letter-spacing: .06em; gap: 6px; }
+    .viz-cap .kicker .hexdot { width: 8px; height: 9px; }
+    .viz-cap .sub { font-size: .84rem; }
     .film-shade { background: linear-gradient(180deg, rgba(36, 28, 22, .55) 0%, rgba(36, 28, 22, .9) 60%, rgba(36, 28, 22, .95) 100%); }
     .film { align-items: end; }
     .sys-list, .sys-list.three { grid-template-columns: minmax(0, 1fr); gap: 14px; }
