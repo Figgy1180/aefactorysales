@@ -9,8 +9,8 @@ import Faq from '../../components/Faq.astro';
 import QuickBook from '../../components/QuickBook.astro';
 import { FAQ, FACTS, SITE, byId, SIZES, range } from '../../data/site';
 import clearfixed from '../../assets/photos/clearfixed-polycarbonate-panels.jpg';
-import smoke from '../../assets/photos/showroom-polycarbonate-smoke.jpg';
-import interior from '../../assets/photos/showroom-room-interior.jpg';
+import clearfoldDoors from '../../assets/projects/p37/1-outside-doors.jpg';
+import hybridRender from '../../assets/renders/hybrid-concept.jpg';
 
 const crumbs = [{ name: 'Patio enclosures', href: '/patio-enclosures/' }, { name: '3-season rooms', href: '/patio-enclosures/three-season-rooms/' }];
 const service = {
@@ -62,8 +62,8 @@ const cf = byId('clearfixed'), cfo = byId('clearfold');
       </div>
       <div class="lineup">
         <ProductCard p={byId('clearfixed')} img={clearfixed} alt="Clearfixed polycarbonate panels" />
-        <ProductCard p={byId('clearfold')} img={smoke} alt="Folding polycarbonate panels in the AE showroom" />
-        <ProductCard p={byId('hybrid')} img={interior} alt="Showroom room with polycarbonate panels and metal mesh" />
+        <ProductCard p={byId('clearfold')} img={clearfoldDoors} alt="Clearfold doors in Industrial Blue polycarbonate on a Sugar Land patio" />
+        <ProductCard p={byId('hybrid')} img={hybridRender} alt="Render of an AE Hybrid enclosure with polycarbonate panels and metal mesh" />
       </div>
     </div>
   </section>

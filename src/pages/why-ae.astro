@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Faq from '../components/Faq.astro';
 import { SITE, WARRANTY_FULL, FAQ, type QA } from '../data/site';
-import cnc from '../assets/photos/factory-cnc.jpg';
+import framePhoto from '../assets/photos/factory/factory-welded-frame.jpg';
 import packed from '../assets/projects/p34/1-corner-closed.jpg';
 import wide from '../assets/projects/p35/1-wide.jpg';
 
@@ -43,7 +43,7 @@ const ld = {
       </div>
       <figure class="dim-frame draw" style="margin:30px 0 0">
         <span class="dim h" aria-hidden="true"><span>Built in Houston</span></span>
-        <Image src={cnc} alt="CNC dual-head saw cutting frame profiles in the AE factory in Houston" widths={[480, 900]} sizes="(max-width: 820px) 100vw, 540px" loading="eager" style="aspect-ratio:16/10;object-fit:cover" />
+        <Image src={framePhoto} alt="Finished heat-welded frame with a center rail on the factory table" widths={[480, 900]} sizes="(max-width: 820px) 100vw, 540px" loading="eager" style="aspect-ratio:16/10;object-fit:cover" />
       </figure>
     </div>
   </PageHero>

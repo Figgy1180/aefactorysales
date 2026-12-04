@@ -4,12 +4,12 @@ import Base from '../layouts/Base.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import { PRODUCTS, SIZES, SITE, FINANCING, WARRANTY } from '../data/site';
 import clearfixed from '../assets/photos/clearfixed-polycarbonate-panels.jpg';
-import smoke from '../assets/photos/showroom-polycarbonate-smoke.jpg';
-import interior from '../assets/photos/showroom-room-interior.jpg';
+import clearfoldDoors from '../assets/projects/p37/1-outside-doors.jpg';
+import hybridRender from '../assets/renders/hybrid-concept.jpg';
 import handle from '../assets/photos/hexfold-patio-closed.jpg';
 import colors from '../assets/photos/fixed-screen-frame-colors.jpg';
 
-const imgs: Record<string, any> = { clearfixed, clearfold: smoke, hybrid: interior, hexfold: handle, fixed: colors };
+const imgs: Record<string, any> = { clearfixed, clearfold: clearfoldDoors, hybrid: hybridRender, hexfold: handle, fixed: colors };
 const uses = [
   { id: 'enclose', t: 'Enclose it', s: 'A polycarbonate 3-season room. Blocks wind and rain, lets in light.', p: 'From $31 per sq ft', show: ['clearfixed', 'clearfold'] },
   { id: 'open', t: 'Keep it open-air', s: 'Premium metal screens. Keep the breeze, lose the bugs.', p: 'From $24 per sq ft', show: ['hexfold', 'fixed'] },

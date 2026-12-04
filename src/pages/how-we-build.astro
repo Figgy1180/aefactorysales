@@ -4,22 +4,27 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Why from '../components/Why.astro';
 import { SITE } from '../data/site';
-import cnc from '../assets/photos/factory-cnc.jpg';
-import angle from '../assets/photos/factory-angle.jpg';
-import pc from '../assets/photos/factory-pc.jpg';
+import labels from '../assets/photos/factory/factory-station-1-order-labels.jpg';
+import cnc from '../assets/photos/factory/factory-station-2-cnc-saw.jpg';
+import angle from '../assets/photos/factory/factory-station-3-angle-saw.jpg';
+import welder from '../assets/photos/factory/factory-station-4-heat-welder.jpg';
+import router from '../assets/photos/factory/factory-station-5-lock-router.jpg';
+import pc from '../assets/photos/factory/factory-station-6-panel-room.jpg';
+import staging from '../assets/photos/factory/factory-station-7-staging.jpg';
+import wrap from '../assets/photos/factory/factory-station-8-wrap-machine.jpg';
+import aerial from '../assets/photos/factory/houston-factory-aerial.jpg';
 import installed from '../assets/projects/p35/2-long-side.jpg';
-import clearfoldDoors from '../assets/projects/p37/1-outside-doors.jpg';
 
 const crumbs = [{ name: 'Our factory', href: '/how-we-build/' }];
 const stations = [
-  { t: 'Barcode on every part', d: 'Each order prints barcode stickers that follow every part from station to station, so nothing gets mixed up between jobs.' },
-  { t: 'CNC length cutting', d: 'A dual-head CNC saw cuts frame profiles to the measurements taken at your patio.', img: cnc, alt: 'CNC dual-head saw cutting frame profiles' },
-  { t: 'Angle cutting', d: 'Architectural shapes, like a 47 degree gable, are cut on a dedicated angle saw.', img: angle, alt: 'Angle saw for architectural shapes' },
-  { t: 'Heat welding', d: 'Frame corners are heat welded at about 350°C, so each corner is one solid, clean joint. The PVC and fiber blend has an aluminum rod inside and a scratch-resistant ceramic coating outside.' },
-  { t: 'Lock routing', d: 'Handles and locks are set into a channel routed into the frame, so they are part of the frame, not screwed on.' },
-  { t: 'Panel room', d: 'Polycarbonate is cut in its own room, and mesh on dedicated screen-cutting tables.', img: pc, alt: 'Polycarbonate panels on a rack in the panel room' },
-  { t: 'Staging and testing', d: 'Every job is fully assembled in our staging area and tested, then taken apart for delivery.' },
-  { t: 'Labeled and packed', d: 'Every piece is labeled, numbered and wrapped, so install day goes fast.' },
+  { t: 'Barcode on every part', d: 'Each order prints barcode stickers that follow every part from station to station, so nothing gets mixed up between jobs.', img: labels, alt: 'Order station with a computer, a label printer and a printed list of part labels' },
+  { t: 'CNC length cutting', d: 'A dual-head CNC saw cuts frame profiles to the measurements taken at your patio.', img: cnc, alt: 'Dual-head CNC saw with a frame profile clamped for cutting' },
+  { t: 'Angle cutting', d: 'Architectural shapes, like a 47 degree gable, are cut on a dedicated angle saw.', img: angle, alt: 'Saw blade set to cut a frame profile at an angle' },
+  { t: 'Heat welding', d: 'Frame corners are heat welded at about 350°C, so each corner is one solid, clean joint. The PVC and fiber blend has an aluminum rod inside and a scratch-resistant ceramic coating outside.', img: welder, alt: 'Heat welding machine that joins the frame corners' },
+  { t: 'Lock routing', d: 'Handles and locks are set into a channel routed into the frame, so they are part of the frame, not screwed on.', img: router, alt: 'Machine that routes the lock channel into a frame profile' },
+  { t: 'Panel room', d: 'Polycarbonate is cut in its own room, and mesh on dedicated screen-cutting tables.', img: pc, alt: 'Tinted polycarbonate panels on a rack in the panel room' },
+  { t: 'Staging and testing', d: 'Every job is fully assembled in our staging area and tested, then taken apart for delivery.', img: staging, alt: 'Assembly tables in the staging area' },
+  { t: 'Labeled and packed', d: 'Every piece is labeled, numbered and wrapped, so install day goes fast.', img: wrap, alt: 'Wrapping machine that seals frame pieces for delivery' },
   { t: 'Installed by our crew', d: 'Our own installers put it up, within a month of your order.', img: installed, alt: 'Finished AE patio enclosure on a Houston home, about 20 ft wide' },
 ];
 ---
@@ -35,8 +40,8 @@ const stations = [
         <p class="sub">Our own Houston factory makes it, and our own crew installs it.</p>
       </div>
       <figure class="dim-frame draw" style="margin:30px 0 0">
-        <span class="dim h" aria-hidden="true"><span>Clearfold doors, Sugar Land</span></span>
-        <Image src={clearfoldDoors} alt="Clearfold doors in Industrial Blue polycarbonate on a Sugar Land patio, built in our Houston factory" widths={[480, 900]} sizes="(max-width: 820px) 100vw, 540px" loading="eager" style="aspect-ratio:16/10;object-fit:cover" />
+        <span class="dim h" aria-hidden="true"><span>Our factory, William Tell Street, Houston</span></span>
+        <Image src={aerial} alt="Aerial view of the AE Factory Sales factory in Houston" widths={[480, 900]} sizes="(max-width: 820px) 100vw, 540px" loading="eager" style="aspect-ratio:16/10;object-fit:cover" />
       </figure>
     </div>
   </PageHero>
@@ -82,7 +87,7 @@ const stations = [
 <style>
   .stations { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px 22px; counter-reset: st; }
   .stations li { counter-increment: st; border-top: 2px solid var(--yellow); padding-top: 14px; display: grid; gap: 12px; align-content: start; min-width: 0; }
-  .stations li img { aspect-ratio: 16 / 10; width: 100%; object-fit: cover; order: -1; border: 2px solid var(--yellow); }
+  .stations li img { aspect-ratio: 16 / 9; width: 100%; object-fit: cover; order: -1; border: 2px solid var(--yellow); }
   .stations li.has-img { border-top: 0; padding-top: 0; }
   .stations h3 { font-weight: 800; font-stretch: 78%; font-size: 1.3rem; text-transform: uppercase; }
   .stations h3::before { content: counter(st) ". "; color: var(--yellow); }
