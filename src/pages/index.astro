@@ -39,14 +39,14 @@ const loops = [
 const V = (n: string) => `/video/loops/${n}`;
 ---
 <Base
-  title="Patio Enclosures in Houston | AE Factory Sales"
-  description="Patio screens and 3-season rooms built in our Houston factory and installed by our own crew. Book a free design visit."
+  title="Custom Metal Patio Enclosures & Screens in Houston | AE"
+  description="Custom metal screens and polycarbonate 3-season rooms for your existing patio, made to measure in our Houston factory and installed by our own crew."
 >
   <!-- 1. Hero: a real install, closed and open -->
   <section class="hero blueprint" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <h1 id="hero-title" class="display">Keep the bugs out. <span class="y">Let the breeze in.</span></h1>
+        <h1 id="hero-title" class="display"><span class="h1-kicker">Custom metal patio enclosures, built in Houston</span> Keep the bugs out. <span class="y">Let the breeze in.</span></h1>
         <div class="hero-cta">
           <a class="btn btn-big" href="#book">Book free design visit</a>
           <a class="btn btn-big btn-line" href="/patio-visualizer/">See it on my patio</a>
@@ -88,6 +88,7 @@ const V = (n: string) => `/video/loops/${n}`;
   <section class="band hive-dark" id="systems" aria-labelledby="sys-title">
     <div class="wrap">
       <h2 id="sys-title" class="h2 sec-title">Pick screens, a 3&#8209;season room, <span class="y">or both.</span></h2>
+      <p class="lede sys-lede">Every enclosure is cut to your patio&apos;s exact measurements and assembled in our Houston factory, not a kit off a shelf. Heat-welded, metal-reinforced frames in Night Gray or Bright White.</p>
       <div class="sys-groups">
         <div>
           <p class="group-label">Screens <span>Breeze in, bugs out</span></p>
@@ -206,6 +207,8 @@ const V = (n: string) => `/video/loops/${n}`;
   .retouch { position: absolute; right: 12px; bottom: 12px; z-index: 2; font-family: var(--mono); font-size: .7rem; background: rgba(36, 28, 22, .78); color: var(--ink); padding: 3px 8px; border-radius: 4px; pointer-events: none; }
   .hero-viz :global(.reveal) { aspect-ratio: 32 / 19; border-radius: 14px; border-width: 2px; box-shadow: 0 24px 60px rgba(0, 0, 0, .35); }
   .hero-link { display: none; }
+  .h1-kicker { display: block; font-family: var(--mono); font-size: .8rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--yellow); line-height: 1.4; margin-bottom: 14px; max-width: none; }
+  .sys-lede { margin: calc(-1 * clamp(14px, 2vw, 28px)) 0 clamp(24px, 3vw, 36px); max-width: 60ch; }
   .viz-cap { margin-top: 16px; display: grid; gap: 8px; }
   .viz-cap .sub { font-size: 1.05rem; color: var(--ink-2); max-width: 52ch; }
 

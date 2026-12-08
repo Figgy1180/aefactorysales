@@ -2,25 +2,20 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import QuoteForm from '../components/QuoteForm.astro';
-import { SITE, CITY_PAGES } from '../data/site';
+import { SITE, CITY_PAGES, CITY_REGIONS, CITIES } from '../data/site';
 
 const crumbs = [{ name: 'Service area', href: '/service-area/' }];
-const regions = [
-  { t: 'West and southwest', c: ['Katy', 'Sugar Land', 'Missouri City', 'Richmond', 'Memorial', 'Bellaire', 'West University Place'] },
-  { t: 'North', c: ['The Woodlands', 'Spring', 'Cypress', 'Tomball', 'Kingwood', 'Humble', 'Conroe'] },
-  { t: 'South and southeast', c: ['Pearland', 'Friendswood', 'League City'] },
-  { t: 'Inside the city', c: ['Houston, all neighborhoods'] },
-];
+const regions = CITY_REGIONS.map((r) => ({ t: r.region, c: r.cities.map((c) => (c === 'Houston' ? 'Houston, all neighborhoods' : c)) }));
 ---
 <Base
   title="Patio Enclosures Across Greater Houston | AE Factory Sales"
-  description="AE Factory Sales builds and installs patio enclosures and screens across greater Houston, from Katy and Sugar Land to The Woodlands, Pearland and League City."
+  description="Custom patio enclosures and screens installed across greater Houston: Katy, Cypress, Spring, The Woodlands, Sugar Land, Richmond, Pearland, Kingwood and more."
   crumbs={crumbs}
 >
   <PageHero crumbs={crumbs}>
     <div class="stack-lg" style="max-width:52em">
       <h1 class="display">Greater Houston, <span class="y">from our factory</span></h1>
-      <p class="sub">Every job is built in our north Houston factory, next door to the showroom at {SITE.streetShort}, and installed by our own crew, wherever you are in the metro.</p>
+      <p class="sub">We install in {CITIES.length} cities and areas around Houston. Every job is built in our north Houston factory, next door to the showroom at {SITE.streetShort}, and installed by our own crew, wherever you are in the metro.</p>
     </div>
   </PageHero>
   <section class="band">
@@ -52,7 +47,7 @@ const regions = [
   </section>
 </Base>
 <style>
-  .regions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+  .regions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 28px; }
   .regions > div { border-top: 2px solid var(--yellow); padding-top: 16px; min-width: 0; }
   .regions ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; color: var(--ink-2); }
   @media (max-width: 900px) { .regions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

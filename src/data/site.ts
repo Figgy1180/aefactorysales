@@ -156,15 +156,23 @@ export const range = (msrp: number, low: number, high: number) => `${money(msrp 
 // Example patio used for every comparison: 16 × 14 ft, two open sides, 8 ft tall
 // = 240 sq ft of openings, 224 sq ft of floor.
 
-export const CITIES = [
-  'Houston', 'Katy', 'Sugar Land', 'Cypress', 'The Woodlands', 'Pearland', 'Spring',
-  'League City', 'Friendswood', 'Kingwood', 'Missouri City', 'Tomball', 'Bellaire',
-  'West University Place', 'Memorial', 'Humble', 'Richmond', 'Conroe', 'Fulshear', 'Baytown',
+// Every city and area we install in, grouped by part of the metro (Frank, Dec 2 2026: list all cities around Houston).
+export const CITY_REGIONS: { region: string; cities: string[] }[] = [
+  { region: 'Inside Houston', cities: ['Houston', 'Memorial', 'Bellaire', 'West University Place', 'Spring Valley Village', 'Hedwig Village', 'Hunters Creek Village', 'Piney Point Village', 'Bunker Hill Village', 'Jersey Village'] },
+  { region: 'North and Northwest', cities: ['Cypress', 'Spring', 'The Woodlands', 'Tomball', 'Klein', 'Magnolia', 'Conroe', 'Montgomery', 'Shenandoah', 'Oak Ridge North', 'Willis', 'Hockley', 'Waller'] },
+  { region: 'Northeast', cities: ['Humble', 'Kingwood', 'Atascocita', 'Porter', 'New Caney', 'Crosby', 'Huffman'] },
+  { region: 'West', cities: ['Katy', 'Fulshear', 'Brookshire', 'Cinco Ranch'] },
+  { region: 'Southwest', cities: ['Sugar Land', 'Richmond', 'Rosenberg', 'Missouri City', 'Stafford', 'Meadows Place', 'Sienna', 'Needville'] },
+  { region: 'South and Southeast', cities: ['Pearland', 'Friendswood', 'League City', 'Webster', 'Seabrook', 'Kemah', 'Clear Lake', 'Dickinson', 'Alvin', 'Manvel'] },
+  { region: 'East', cities: ['Pasadena', 'Deer Park', 'La Porte', 'Baytown', 'Channelview'] },
 ];
+export const CITIES = CITY_REGIONS.flatMap((r) => r.cities);
 
 // Cities that have their own page (built from a real project there). Key = name as shown in lists.
 export const CITY_PAGES: Record<string, string> = {
   Katy: '/service-area/katy/',
+  'Sugar Land': '/service-area/sugar-land/',
+  Cypress: '/service-area/cypress/',
   Richmond: '/service-area/richmond/',
   Conroe: '/service-area/lake-conroe/',
 };
@@ -312,7 +320,7 @@ export const FAQ: Record<string, QA[]> = {
     },
     {
       q: 'Do I need a city permit?',
-      a: 'Our enclosures are not considered permanent fixtures, so they do not require a city building permit. Your HOA may still want to approve them; we provide drawings and product details for the application, though approval is up to your HOA.',
+      a: 'Our enclosures are not considered permanent fixtures, so they do not require a city building permit. Your HOA may still want to approve them; we provide the packet for the application (drawings, specs, samples, photos of past jobs and our warranty), though approval is up to your HOA.',
     },
     {
       q: 'How long does installation take?',
@@ -328,11 +336,11 @@ export const FAQ: Record<string, QA[]> = {
     },
     {
       q: 'Do you work with HOAs?',
-      a: 'Yes. We can give you drawings, colors and product details for your HOA or architectural review application. Frames come in 2 standard colors, Night Gray and Bright White.',
+      a: 'Yes. For your HOA or architectural review application we provide drawings of each opening, product spec sheets, frame color, mesh and tint samples, photos of past AE jobs and our written warranty. Frames come in 2 standard colors, Night Gray and Bright White. Approval is up to your HOA.',
     },
     {
       q: 'Where do you install?',
-      a: `We install in Houston and ${CITIES.length - 1} nearby areas. That includes ${CITIES.slice(1, -1).join(', ')} and ${CITIES[CITIES.length - 1]}. Not on the list? Call and ask. Every job is built in our factory next to the showroom at 2609 William Tell St, Houston, TX 77093.`,
+      a: `Across greater Houston: inside the city and the Memorial villages, north to Cypress, The Woodlands and Conroe, northeast to Kingwood and Crosby, west to Katy and Fulshear, southwest to Sugar Land and Richmond, south to Pearland and League City, and east to Pasadena and Baytown. That's ${CITIES.length} cities and areas in all; the full list is on our service area page. Not on the list? Call and ask. Every job is built in our factory next to the showroom at 2609 William Tell St, Houston, TX 77093.`,
     },
     {
       q: 'Can a wheelchair roll over the track?',

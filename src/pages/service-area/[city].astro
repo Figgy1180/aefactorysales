@@ -5,18 +5,22 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import QuoteForm from '../../components/QuoteForm.astro';
 import { PROJECTS, photos, altFor, fit } from '../../data/projects';
-import { PRODUCTS, SITE, INSTALL, WARRANTY } from '../../data/site';
+import { PRODUCTS, SITE, INSTALL, WARRANTY, CITY_REGIONS } from '../../data/site';
 
 const AREAS = [
-  { slug: 'katy', city: 'Katy', label: 'Katy', project: 'p4', lead: 'Patio and garage screens',
+  { slug: 'katy', city: 'Katy', label: 'Katy', region: 'West', project: 'p4', lead: 'Patio and garage screens',
     intro: 'Our Katy project is a three-car garage: folding screen doors across all three bays, so the garage opens to the driveway without letting the bugs in. The same folding screens close in covered patios.' },
-  { slug: 'richmond', city: 'Richmond', label: 'Richmond', project: 'p14', lead: 'Patio enclosures and screens',
+  { slug: 'sugar-land', city: 'Sugar Land', label: 'Sugar Land', region: 'Southwest', project: 'p37', lead: 'Patio enclosures and screens',
+    intro: 'Our Sugar Land project is a wraparound covered patio: Fixed Screen panels in 304 stainless steel mesh on the long sides, and Clearfold doors in Industrial Blue polycarbonate at the corner that fold open by hand.' },
+  { slug: 'richmond', city: 'Richmond', label: 'Richmond', region: 'Southwest', project: 'p14', lead: 'Patio enclosures and screens',
     intro: 'Our Richmond project is a brick home with folding screens on both open sides of the covered patio. Fold them back and the whole patio opens to the yard.' },
-  { slug: 'lake-conroe', city: 'Conroe', label: 'Conroe and Lake Conroe', project: 'p6', lead: 'Patio enclosures',
+  { slug: 'cypress', city: 'Cypress', label: 'Cypress', region: 'North and Northwest', project: 'p5', lead: 'Patio and door screens',
+    intro: 'Our Cypress project is a retractable screen on a back door, so the homeowners can let the breeze in without the bugs. We build the same custom screens for whole covered patios.' },
+  { slug: 'lake-conroe', city: 'Conroe', label: 'Conroe and Lake Conroe', region: 'North and Northwest', project: 'p6', lead: 'Patio enclosures',
     intro: 'Our Lake Conroe project wraps an outdoor kitchen: three large openings of folding screens that open to the pines, or close when the bugs come out.' },
 ];
 export function getStaticPaths() {
-  return [{ params: { city: 'katy' } }, { params: { city: 'richmond' } }, { params: { city: 'lake-conroe' } }];
+  return ['katy', 'sugar-land', 'richmond', 'cypress', 'lake-conroe'].map((city) => ({ params: { city } }));
 }
 const a = AREAS.find((x) => x.slug === Astro.params.city)!;
 const p = PROJECTS.find((x) => x.id === a.project)!;
@@ -24,6 +28,18 @@ const ph = photos(p);
 const href = `/service-area/${a.slug}/`;
 const crumbs = [{ name: 'Service area', href: '/service-area/' }, { name: a.label, href }];
 const others = AREAS.filter((x) => x.slug !== a.slug);
+const nearby = (CITY_REGIONS.find((r) => r.region === a.region)?.cities ?? []).filter((c) => c !== a.city);
+const hoa = [
+  ['Drawings', 'A drawing of every opening, with sizes and the system for each.'],
+  ['Product specs', 'Spec sheets for the frame, mesh or polycarbonate, and track.'],
+  ['Samples', 'Frame color, mesh and tint samples you can show the committee.'],
+  ['Past jobs', 'Photos of finished AE enclosures, so the committee can see the real thing.'],
+  ['Warranty', 'Our warranty in writing: lifetime on the frame, 5 years on parts.'],
+];
+const hoaFaq = {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: [{ '@type': 'Question', name: `Can AE help with my HOA in ${a.label}?`, acceptedAnswer: { '@type': 'Answer', text: `Yes. For your HOA architectural review we provide drawings of each opening, product spec sheets, frame color, mesh and tint samples, photos of past AE jobs and our written warranty. Approval is up to your HOA; once it's approved, we install within a month of your order.` } }],
+};
 const service = {
   '@context': 'https://schema.org', '@type': 'Service',
   name: `${a.lead} in ${a.label}, TX`, serviceType: 'Patio enclosure and screen installation',
@@ -35,7 +51,7 @@ const service = {
   title={`${a.lead} in ${a.label}, TX | AE`}
   description={`${a.lead} in ${a.label}, TX, built in our Houston factory and installed by our own crew. See a real ${p.city} project.`}
   crumbs={crumbs}
-  schema={[service]}
+  schema={[service, hoaFaq]}
   image={ph[1]?.img ?? ph[0].img}
 >
   <PageHero crumbs={crumbs}>
@@ -85,14 +101,28 @@ const service = {
     </div>
   </section>
 
+  <section class="band raised" aria-labelledby="hoa-title">
+    <div class="wrap stack-lg">
+      <div class="sec-head" style="margin-bottom:0">
+        <h2 id="hoa-title" class="h2">HOA approval <span class="y">in {a.city}</span></h2>
+        <p class="lede">Many {a.city} neighborhoods need architectural review before an enclosure goes up. We put the packet together with you.</p>
+      </div>
+      <ul class="ca-hoa">
+        {hoa.map(([t, d]) => <li><b>{t}</b><span>{d}</span></li>)}
+      </ul>
+      <p class="muted">Approval is up to your HOA. Once it's approved, our crew installs within a month of your order.</p>
+    </div>
+  </section>
+
   <section class="band on-paper" id="book">
     <div class="wrap split" style="align-items:start">
       <div class="stack">
         <h2 class="h2">Book a free site visit <span class="y">in {a.city}</span></h2>
         <p class="lede">We measure, bring samples and quote on site. Email follows within 24 hours.</p>
-        <p class="muted" style="color:var(--paper-2)">Also serving {others.map((o, i) => <>{i ? ' and ' : ''}<a href={`/service-area/${o.slug}/`} style="color:var(--paper-ink)">{o.label}</a></>)}, and the rest of <a href="/service-area/" style="color:var(--paper-ink)">greater Houston</a>.</p>
+        <p class="muted" style="color:var(--paper-2)">Also serving {others.map((o, i) => <>{i ? ', ' : ''}<a href={`/service-area/${o.slug}/`} style="color:var(--paper-ink)">{o.label}</a></>)}, and the rest of <a href="/service-area/" style="color:var(--paper-ink)">greater Houston</a>.</p>
+        {nearby.length > 0 && <p class="muted" style="color:var(--paper-2)">Near {a.city}, we also install in {nearby.join(', ')}.</p>}
       </div>
-      <div class="ca-card"><QuoteForm id={`${a.slug}-book`} source={`City page: ${a.name}`} compact /></div>
+      <div class="ca-card"><QuoteForm id={`${a.slug}-book`} source={`City page: ${a.label}`} compact /></div>
     </div>
   </section>
 </Base>
@@ -108,8 +138,12 @@ const service = {
   .ca-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; }
   .ca-facts dt { font-family: var(--mono); font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--yellow); }
   .ca-facts dd { margin: 4px 0 0; color: var(--ink-2); }
+  .ca-hoa { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+  .ca-hoa li { border-top: 2px solid var(--yellow); padding-top: 12px; display: grid; gap: 4px; align-content: start; min-width: 0; }
+  .ca-hoa span { color: var(--ink-2); }
   .ca-card { background: var(--honey); color: var(--ink); padding: 26px; border-top: 6px solid var(--yellow); }
   .ca-card :global(a) { color: var(--yellow); }
   .ca-card :global(.fine) { color: var(--ink-2); }
-  @media (max-width: 760px) { .ca-photos, .ca-sys, .ca-facts { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 1000px) { .ca-hoa { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 760px) { .ca-photos, .ca-sys, .ca-facts, .ca-hoa { grid-template-columns: minmax(0, 1fr); } }
 </style>
