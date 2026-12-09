@@ -55,7 +55,7 @@ const V = (n: string) => `/video/loops/${n}`;
       </div>
       <figure class="hero-viz">
         <div class="hero-frame">
-          <RevealSlider id="hero-reveal" eager closed={heroClosed} open={heroOpen} alt="Freestanding patio room in Houston, built and installed by AE (photo retouched to remove yard items and power lines)" />
+          <RevealSlider id="hero-reveal" eager region={[0.52, 0.907, 0.392, 0.916]} sizes="(max-width: 900px) 100vw, 100vw" closed={heroClosed} open={heroOpen} alt="Freestanding patio room in Houston, built and installed by AE (photo retouched to remove yard items and power lines)" />
           <span class="retouch">Retouched photo</span>
         </div>
         <figcaption class="viz-cap"><span class="kicker"><span class="hexdot" aria-hidden="true"></span>Made and installed in Houston</span><span class="sub">Screens and 3-season rooms built in our Houston factory and installed by our own crew.</span></figcaption>
@@ -207,6 +207,20 @@ const V = (n: string) => `/video/loops/${n}`;
   .retouch { position: absolute; right: 12px; bottom: 12px; z-index: 2; font-family: var(--mono); font-size: .7rem; background: rgba(36, 28, 22, .78); color: var(--ink); padding: 3px 8px; border-radius: 4px; pointer-events: none; }
   .hero-viz :global(.reveal) { aspect-ratio: 32 / 19; border-radius: 14px; border-width: 2px; box-shadow: 0 24px 60px rgba(0, 0, 0, .35); }
   .hero-link { display: none; }
+  /* Desktop hero (Frank, Dec 8): the photo fills the screen width; only the folding bay slides. */
+  @media (min-width: 901px) {
+    .hero { padding-block: 0 clamp(24px, 3vw, 40px); }
+    .hero .hero-grid { display: block; position: relative; max-width: none; padding-inline: 0; }
+    .hero-frame::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+      background: linear-gradient(90deg, rgba(30, 22, 16, .92) 0%, rgba(30, 22, 16, .78) 28%, rgba(30, 22, 16, .35) 44%, rgba(30, 22, 16, 0) 54%); }
+    .hero-viz :global(.reveal) { aspect-ratio: auto; height: clamp(520px, calc(100svh - 120px), 920px); border: 0; border-radius: 0; box-shadow: none; }
+    .hero-viz :global(.reveal img) { object-position: 50% 78%; }
+    .hero-copy { position: absolute; z-index: 4; top: 50%; transform: translateY(-50%); left: max(24px, calc((100vw - 1240px) / 2 + 24px)); width: min(500px, 40vw); }
+    .hero-copy .display { text-shadow: 0 2px 18px rgba(0, 0, 0, .5); font-size: clamp(2.4rem, 4.4vw, 4.2rem); }
+    .h1-kicker { text-shadow: 0 1px 10px rgba(0, 0, 0, .6); }
+    .viz-cap { width: min(1240px, 100% - 48px); margin: 18px auto 0; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 18px; }
+    .viz-cap .sub { max-width: none; }
+  }
   .h1-kicker { display: block; font-family: var(--mono); font-size: .8rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--yellow); line-height: 1.4; margin-bottom: 14px; max-width: none; }
   .sys-lede { margin: calc(-1 * clamp(14px, 2vw, 28px)) 0 clamp(24px, 3vw, 36px); max-width: 60ch; }
   .viz-cap { margin-top: 16px; display: grid; gap: 8px; }

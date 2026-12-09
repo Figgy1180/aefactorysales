@@ -4,14 +4,17 @@
 // A hidden native range input keeps keyboard and screen reader support.
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-interface Props { closed: ImageMetadata; open: ImageMetadata; alt: string; label?: string; href?: string; eager?: boolean; id?: string; words?: { closed: string; open: string; closedAlt: string; openAlt: string; range: string; mid: string } }
-const { closed, open, alt, label, href, eager = false, id = 'reveal' } = Astro.props;
+interface Props { closed: ImageMetadata; open: ImageMetadata; alt: string; label?: string; href?: string; eager?: boolean; id?: string; sizes?: string; region?: [number, number, number, number]; regionFrom?: number; words?: { closed: string; open: string; closedAlt: string; openAlt: string; range: string; mid: string } }
+const { closed, open, alt, label, href, eager = false, id = 'reveal', sizes = '(max-width: 900px) 100vw, 620px', region, regionFrom = 901 } = Astro.props;
+// region: [x0, x1, y0, y1] as fractions of the photo. On screens at least regionFrom px wide, only that box
+// switches between closed and open, and the line and handle stay inside it (the rest of the photo is the same in both).
+const widths = region ? [480, 720, 1080, 1600] : [480, 720, 1080];
 const w = Astro.props.words ?? { closed: 'Closed', open: 'Open', closedAlt: `${alt}, screens closed`, openAlt: `${alt}, screens folded open`, range: 'Drag to open and close the screens', mid: 'Screens partly open' };
 ---
-<figure class="reveal" data-reveal id={id} style="--pos: 62%" data-vt={`${w.closed}|${w.open}|${w.mid}`}>
-  <Image class="r-open" src={open} alt={w.openAlt} widths={[480, 720, 1080]} quality={68} sizes="(max-width: 900px) 100vw, 620px" loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} />
+<figure class="reveal" data-reveal id={id} style="--pos: 62%" data-vt={`${w.closed}|${w.open}|${w.mid}`} data-region={region ? region.join(',') : undefined} data-region-from={region ? String(regionFrom) : undefined} data-nat={`${open.width},${open.height}`}>
+  <Image class="r-open" src={open} alt={w.openAlt} widths={widths} quality={68} sizes={sizes} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} />
   <div class="r-closed" aria-hidden="true">
-    <Image src={closed} alt={w.closedAlt} widths={[480, 720, 1080]} quality={68} sizes="(max-width: 900px) 100vw, 620px" loading={eager ? 'eager' : 'lazy'} />
+    <Image src={closed} alt={w.closedAlt} widths={widths} quality={68} sizes={sizes} loading={eager ? 'eager' : 'lazy'} />
   </div>
   <span class="r-line" aria-hidden="true"><span class="r-knob"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></span>
   <span class="r-tag r-tag-l" aria-hidden="true">{w.closed}</span>
@@ -36,26 +39,51 @@ const w = Astro.props.words ?? { closed: 'Closed', open: 'Open', closedAlt: `${a
   .r-range:focus-visible + .r-cap, .reveal:has(.r-range:focus-visible) { outline: 3px solid var(--yellow-hi); outline-offset: 3px; }
   .r-cap { position: absolute; left: 12px; bottom: 12px; background: var(--honey); color: var(--ink); font-size: 0.85rem; font-weight: 600; padding: 6px 10px; z-index: 2; }
   .r-cap a { color: var(--ink); }
+  /* Region mode (desktop hero): the closed photo covers everything except the box right of the line. */
+  .reveal.is-region .r-closed { clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, var(--lx) var(--ry0), var(--rx1) var(--ry0), var(--rx1) var(--ry1), var(--lx) var(--ry1), var(--lx) var(--ry0)); }
+  .reveal.is-region .r-line { top: var(--ry0); bottom: auto; height: calc(var(--ry1) - var(--ry0)); transform: translateX(var(--lx)); }
+  .reveal.is-region .r-knob { left: 0; }
+  .reveal.is-region .r-tag { top: calc(var(--ry0) + 10px); }
+  .reveal.is-region .r-tag-l { left: calc(var(--rx0) + 10px); }
+  .reveal.is-region .r-tag-r { right: auto; left: calc(var(--rx1) - 10px); transform: translateX(-100%); }
 </style>
 
 <script>
   document.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
     const range = el.querySelector<HTMLInputElement>('.r-range')!;
+    // Region mode: work out where the box sits on screen (the photo is cropped with object-fit: cover).
+    const reg = el.dataset.region ? el.dataset.region.split(',').map(Number) : null;
+    const nat = (el.dataset.nat || '1,1').split(',').map(Number);
+    const regionMq = reg ? matchMedia(`(min-width: ${el.dataset.regionFrom || 901}px)`) : null;
+    let box: { x0: number; x1: number; y0: number; y1: number } | null = null;
+    const measure = () => {
+      if (!reg || !regionMq!.matches) { box = null; el.classList.remove('is-region'); return; }
+      const W = el.clientWidth, H = el.clientHeight, sc = Math.max(W / nat[0], H / nat[1]);
+      const iw = nat[0] * sc, ih = nat[1] * sc;
+      const img = el.querySelector('img'); const op = img ? getComputedStyle(img).objectPosition.split(' ') : ['50%', '50%'];
+      const ox = (W - iw) * (parseFloat(op[0]) / 100), oy = (H - ih) * (parseFloat(op[1] ?? '50') / 100);
+      box = { x0: ox + reg[0] * iw, x1: ox + reg[1] * iw, y0: oy + reg[2] * ih, y1: oy + reg[3] * ih };
+      el.style.setProperty('--rx0', box.x0 + 'px'); el.style.setProperty('--rx1', box.x1 + 'px');
+      el.style.setProperty('--ry0', box.y0 + 'px'); el.style.setProperty('--ry1', box.y1 + 'px');
+      el.classList.add('is-region'); set(Number(range.value));
+    };
     const set = (v: number) => {
       el.style.setProperty('--pos', v + '%');
       el.style.setProperty('--p', String(v));
+      if (box) el.style.setProperty('--lx', (box.x0 + (box.x1 - box.x0) * v / 100) + 'px');
       range.value = String(v);
       const vt = (el.getAttribute('data-vt') || 'Screens closed|Screens open|Screens partly open').split('|');
       range.setAttribute('aria-valuetext', v > 85 ? vt[0] : v < 15 ? vt[1] : vt[2]);
     };
     let touched = false;
+    if (reg) { new ResizeObserver(measure).observe(el); regionMq!.addEventListener('change', measure); }
     range.addEventListener('input', () => { touched = true; set(Number(range.value)); });
     // Pointer drag from anywhere on the photo. The outer 8% on each side snaps to fully closed/open,
     // so nobody has to reach the very edge of the screen (where phones trigger the back gesture).
     const EDGE = 0.08;
     const fromX = (x: number) => {
       const r = el.getBoundingClientRect();
-      const f = (x - r.left) / r.width;
+      const f = box ? (x - r.left - box.x0) / (box.x1 - box.x0) : (x - r.left) / r.width;
       return Math.round(Math.min(1, Math.max(0, (f - EDGE) / (1 - 2 * EDGE))) * 100);
     };
     let dragging = false, startX = 0, startY = 0, decided = false;
