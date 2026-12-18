@@ -39,15 +39,15 @@ const steps = [
   </section>
 </Base>
 <style>
-  .bv-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
-  .bv-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 18px; counter-reset: s; }
-  .bv-steps li { counter-increment: s; display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 14px; }
+  .bv-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 64px); align-items: start; }
+  .bv-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; counter-reset: s; }
+  .bv-steps li { counter-increment: s; display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 16px; }
   .bv-steps li::before { content: counter(s); grid-row: span 2; width: 36px; height: 40px; display: grid; place-items: center; font-family: var(--font-head); font-weight: 800; color: #1a1a1a; background: var(--yellow); clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%); }
   .bv-steps h2 { font-size: 1.05rem; }
-  .bv-card { background: var(--raised, rgba(255,255,255,.04)); border: 1px solid var(--line); border-radius: calc(var(--radius) * 1.5); padding: clamp(18px, 3vw, 32px); box-shadow: var(--shadow); min-width: 0; }
-  .bv-start { border: 1.5px solid var(--yellow); border-radius: 12px; padding: 18px; display: grid; gap: 10px; background: rgba(242, 194, 48, .06); }
+  .bv-card { background: var(--raised, rgba(255,255,255,.04)); border: 1px solid var(--line); border-radius: calc(var(--radius) * 1.5); padding: clamp(16px, 3vw, 32px); box-shadow: var(--shadow); min-width: 0; }
+  .bv-start { border: 1.5px solid var(--yellow); border-radius: 12px; padding: 16px; display: grid; gap: 12px; background: rgba(242, 194, 48, .06); }
   .bv-start p { margin: 0; color: var(--ink-2); }
-  .bv-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 4px; }
+  .bv-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 4px; }
   .bv-two .btn { width: 100%; text-align: center; }
   @media (max-width: 420px) { .bv-two { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 900px) { .bv-grid { grid-template-columns: minmax(0, 1fr); } .bv-steps { display: none; } }

@@ -143,60 +143,60 @@ const plan = (s: { w: number; d: number; sides: number; posts?: number }) => {
 
 <style>
   .quiz-band { overflow: hidden; }
-  .quiz-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 18px 32px; }
-  .progress { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; flex: 1 1 420px; max-width: 620px; counter-reset: s; }
+  .quiz-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 32px; }
+  .progress { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; flex: 1 1 420px; max-width: 620px; counter-reset: s; }
   .progress li { counter-increment: s; border-top: 3px solid var(--line); border-radius: 2px; padding-top: 8px; font-family: var(--mono); font-size: 0.74rem; font-weight: 600; color: var(--ink-2); }
   .progress li::before { content: counter(s) " · "; }
   .progress li.done { border-color: var(--yellow); color: var(--ink); }
   .progress li.now { border-color: var(--yellow); color: var(--yellow); }
-  .panel { margin-top: 34px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: start; }
+  .panel { margin-top: 32px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: start; }
   .panel > * { min-width: 0; }
   .q { font-family: var(--font-head); font-weight: 800; letter-spacing: -0.025em; font-size: clamp(1.7rem, 3.4vw, 2.4rem); line-height: 1.1; }
-  .hint { margin-top: 10px; color: var(--ink-2); }
-  .aside { border: 1px solid var(--line); border-radius: 10px; background: rgba(251, 245, 236, .03); padding: 18px 20px; display: grid; gap: 8px; }
+  .hint { margin-top: 12px; color: var(--ink-2); }
+  .aside { border: 1px solid var(--line); border-radius: 10px; background: rgba(251, 245, 236, .03); padding: 16px 24px; display: grid; gap: 8px; }
   .aside h3 { font-weight: 700; font-size: 1.05rem; color: var(--yellow); }
   .aside p { font-size: 0.95rem; color: var(--ink-2); }
   .aside b { color: var(--ink); }
-  .opts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 24px; }
-  .opt { display: flex; flex-direction: column; gap: 6px; text-align: left; padding: 16px; background: var(--honey-2); color: var(--ink); border: 1.5px solid var(--line); border-radius: 10px; font: inherit; cursor: pointer; min-height: 44px; transition: border-color .15s, box-shadow .15s; }
+  .opts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+  .opt { display: flex; flex-direction: column; gap: 8px; text-align: left; padding: 16px; background: var(--honey-2); color: var(--ink); border: 1.5px solid var(--line); border-radius: 10px; font: inherit; cursor: pointer; min-height: 44px; transition: border-color .15s, box-shadow .15s; }
   .opt:hover { border-color: var(--yellow); }
   .opt[aria-pressed="true"] { border-color: var(--yellow); background: rgba(242, 194, 48, 0.12); box-shadow: inset 0 0 0 2px var(--yellow); }
   .opt :global(.plan) { width: 100%; height: auto; color: var(--ink-2); margin-bottom: 4px; }
   .opt .t { font-family: var(--font-head); font-weight: 700; font-size: 1.25rem; line-height: 1.15; letter-spacing: -0.015em; }
   .opt .s { font-size: 0.9rem; color: var(--ink-2); line-height: 1.35; }
-  .opt .p { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--yellow); margin-top: auto; padding-top: 6px; }
-  .nav-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 26px; }
+  .opt .p { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--yellow); margin-top: auto; padding-top: 8px; }
+  .nav-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 24px; }
   .linkish { background: none; border: 0; color: var(--ink-2); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; min-height: 44px; padding: 0 4px; }
   .linkish:hover { color: var(--yellow); }
   .linkish.dark { color: var(--paper-2); justify-self: start; }
-  .syscards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 18px; margin-top: 24px; }
+  .syscards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; margin-top: 24px; }
   .syscards .prod h3 { font-size: 2rem; }
   .syscards .prod.sel { box-shadow: 0 0 0 3px var(--yellow); }
   .est { font-family: var(--mono); font-size: 0.8rem; font-weight: 600; color: var(--ink) !important; }
   .pick { width: 100%; margin-top: 4px; }
   .q-viz { justify-self: start; margin-top: 4px; }
   .pick[aria-pressed="true"] { background: var(--yellow); color: var(--honey); }
-  .tint-pick { margin-top: 22px; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: flex; flex-wrap: wrap; gap: 10px 26px; }
-  .tint-pick legend { padding: 0 6px; font-weight: 700; }
-  .tint-pick label { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+  .tint-pick { margin-top: 24px; border: 1px solid var(--line); border-radius: 10px; padding: 16px 16px; display: flex; flex-wrap: wrap; gap: 12px 24px; }
+  .tint-pick legend { padding: 0 8px; font-weight: 700; }
+  .tint-pick label { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; }
   .tint-pick i { width: 22px; height: 22px; border: 2px solid var(--yellow); display: inline-block; }
   .tint-pick input { accent-color: var(--yellow); width: 18px; height: 18px; }
   .result { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 32px; align-items: start; grid-column: 1 / -1; }
   .panel[data-panel="4"] { grid-template-columns: minmax(0, 1fr); }
-  .sumcard { padding: 24px 26px; border-radius: 12px; border-left: 6px solid var(--yellow); box-shadow: var(--shadow); display: grid; gap: 12px; }
+  .sumcard { padding: 24px 24px; border-radius: 12px; border-left: 6px solid var(--yellow); box-shadow: var(--shadow); display: grid; gap: 12px; }
   .sumcard .big { font-family: var(--font-head); font-weight: 800; letter-spacing: -0.03em; font-size: clamp(2.2rem, 5vw, 3.2rem); line-height: 1; }
   .sumcard dl { margin: 0; }
-  .sumcard dl div { display: grid; grid-template-columns: 90px 1fr; gap: 10px; padding: 7px 0; border-top: 1px solid var(--paper-line); }
+  .sumcard dl div { display: grid; grid-template-columns: 90px 1fr; gap: 12px; padding: 8px 0; border-top: 1px solid var(--paper-line); }
   .sumcard dt { font-weight: 700; color: var(--paper-2); }
   .sumcard dd { margin: 0; font-weight: 600; }
   .ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-  .ticks li { position: relative; padding-left: 26px; }
+  .ticks li { position: relative; padding-left: 24px; }
   .ticks li::before { content: ""; position: absolute; left: 2px; top: 0.35em; width: 13px; height: 7px; border-left: 2.5px solid var(--paper-ink); border-bottom: 2.5px solid var(--paper-ink); transform: rotate(-45deg); }
   .next { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; color: var(--ink-2); }
   @media (max-width: 1100px) { .opts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 900px) { .panel, .result { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 640px) { .progress li { font-size: 0.62rem; } }
-  .talk { text-align: center; padding-block: 18px; }
+  .talk { text-align: center; padding-block: 16px; }
   .talk a { color: var(--yellow); font-weight: 700; }
 </style>
 
@@ -284,6 +284,6 @@ const plan = (s: { w: number; d: number; sides: number; posts?: number }) => {
   });
 </script>
 <style>
-  .quiz-visit, .quiz-screens { background: var(--honey-2); border: 1px solid rgba(251, 245, 236, .08); border-top: 3px solid var(--yellow); border-radius: 12px; padding: 24px; box-shadow: var(--shadow); display: grid; gap: 14px; }
+  .quiz-visit, .quiz-screens { background: var(--honey-2); border: 1px solid rgba(251, 245, 236, .08); border-top: 3px solid var(--yellow); border-radius: 12px; padding: 24px; box-shadow: var(--shadow); display: grid; gap: 16px; }
   .opt:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
 </style>

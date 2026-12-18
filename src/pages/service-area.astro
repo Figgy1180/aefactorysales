@@ -47,9 +47,9 @@ const regions = CITY_REGIONS.map((r) => ({ t: r.region, c: r.cities.map((c) => (
   </section>
 </Base>
 <style>
-  .regions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 28px; }
+  .regions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 32px; }
   .regions > div { border-top: 2px solid var(--yellow); padding-top: 16px; min-width: 0; }
-  .regions ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; color: var(--ink-2); }
+  .regions ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; color: var(--ink-2); }
   @media (max-width: 900px) { .regions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 520px) { .regions { grid-template-columns: minmax(0, 1fr); } }
 </style>

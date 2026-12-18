@@ -72,7 +72,7 @@ const src = (u: string, w: number) => `${u}?scale-down-to=${w}`;
 </Base>
 
 <style>
-  .pgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  .pgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
   .pgrid > li { min-width: 0; display: flex; }
   .pgrid > li.lead { grid-column: span 2; }
   .card { background: var(--honey-2); border-top: 4px solid var(--yellow); display: flex; flex-direction: column; width: 100%; color: var(--ink); text-decoration: none; }
@@ -83,13 +83,13 @@ const src = (u: string, w: number) => `${u}?scale-down-to=${w}`;
   .card figure { overflow: hidden; }
   .card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .card .tag { z-index: 1; }
-  .pbody { padding: 16px 18px 20px; display: grid; gap: 6px; }
+  .pbody { padding: 16px 16px 24px; display: grid; gap: 8px; }
   .pbody h2 { font-weight: 800; font-stretch: 78%; font-size: 1.35rem; text-transform: uppercase; line-height: 1.05; }
   .lead .pbody h2 { font-size: 2rem; }
   .city { font-family: var(--mono); font-size: 0.8rem; font-weight: 600; color: var(--yellow); }
   .note { color: var(--ink-2); font-size: 0.95rem; }
-  .sys { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-  .sys li { border: 1px solid var(--line); padding: 3px 9px; font-size: 0.82rem; }
+  .sys { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .sys li { border: 1px solid var(--line); padding: 4px 8px; font-size: 0.82rem; }
   .more { font-weight: 700; text-decoration: underline; text-decoration-color: var(--yellow); text-underline-offset: 3px; margin-top: 4px; }
   @media (max-width: 1000px) { .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .lead .card figure { aspect-ratio: 4 / 3; } }
   @media (max-width: 640px) { .pgrid { grid-template-columns: minmax(0, 1fr); } .pgrid > li.lead { grid-column: auto; } }

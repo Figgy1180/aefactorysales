@@ -31,13 +31,13 @@ const w = Astro.props.words ?? { closed: 'Closed', open: 'Open', closedAlt: `${a
   .r-line { position: absolute; top: 0; bottom: 0; left: 0; width: 100%; transform: translateX(var(--pos)); pointer-events: none; will-change: transform; }
   .r-line::before { content: ""; position: absolute; top: 0; bottom: 0; left: -1.5px; width: 3px; background: var(--yellow); box-shadow: 0 0 0 1px rgba(46, 33, 24, 0.35); }
   .r-knob { position: absolute; top: 50%; left: clamp(calc(30px - var(--p, 62) * 1%), 0px, calc((100 - var(--p, 62)) * 1% - 30px)); width: 52px; height: 52px; transform: translate(-50%, -50%); border-radius: 50%; background: var(--yellow); color: var(--honey); display: grid; place-items: center; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); }
-  .r-tag { position: absolute; top: 12px; background: var(--honey); color: var(--yellow); font-family: var(--mono); font-size: 0.74rem; font-weight: 600; padding: 4px 9px; pointer-events: none; }
+  .r-tag { position: absolute; top: 12px; background: var(--honey); color: var(--yellow); font-family: var(--mono); font-size: 0.74rem; font-weight: 600; padding: 4px 8px; pointer-events: none; }
   .r-tag-l { left: 12px; }
   .r-tag-r { right: 12px; }
   .reveal { cursor: ew-resize; }
   .r-range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; cursor: ew-resize; -webkit-appearance: none; appearance: none; background: transparent; }
   .r-range:focus-visible + .r-cap, .reveal:has(.r-range:focus-visible) { outline: 3px solid var(--yellow-hi); outline-offset: 3px; }
-  .r-cap { position: absolute; left: 12px; bottom: 12px; background: var(--honey); color: var(--ink); font-size: 0.85rem; font-weight: 600; padding: 6px 10px; z-index: 2; }
+  .r-cap { position: absolute; left: 12px; bottom: 12px; background: var(--honey); color: var(--ink); font-size: 0.85rem; font-weight: 600; padding: 8px 12px; z-index: 2; }
   .r-cap a { color: var(--ink); }
   /* Region mode (desktop hero): the closed photo covers everything except the box right of the line. */
   .reveal.is-region .r-closed { clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, var(--lx) var(--ry0), var(--rx1) var(--ry0), var(--rx1) var(--ry1), var(--lx) var(--ry1), var(--lx) var(--ry0)); }

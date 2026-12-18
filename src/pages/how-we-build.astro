@@ -85,13 +85,13 @@ const stations = [
 </Base>
 
 <style>
-  .stations { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px 22px; counter-reset: st; }
-  .stations li { counter-increment: st; border-top: 2px solid var(--yellow); padding-top: 14px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+  .stations { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 24px; counter-reset: st; }
+  .stations li { counter-increment: st; border-top: 2px solid var(--yellow); padding-top: 16px; display: grid; gap: 12px; align-content: start; min-width: 0; }
   .stations li img { aspect-ratio: 16 / 9; width: 100%; object-fit: cover; order: -1; border: 2px solid var(--yellow); }
   .stations li.has-img { border-top: 0; padding-top: 0; }
   .stations h3 { font-weight: 800; font-stretch: 78%; font-size: 1.3rem; text-transform: uppercase; }
   .stations h3::before { content: counter(st) ". "; color: var(--yellow); }
-  .stations p { color: var(--ink-2); margin-top: 6px; font-size: 0.97rem; }
+  .stations p { color: var(--ink-2); margin-top: 8px; font-size: 0.97rem; }
   @media (max-width: 1000px) { .stations { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 560px) { .stations { grid-template-columns: minmax(0, 1fr); } }
 </style>
