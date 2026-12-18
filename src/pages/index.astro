@@ -214,7 +214,10 @@ const V = (n: string) => `/video/loops/${n}`;
     .hero .hero-grid { display: block; position: relative; max-width: none; padding-inline: 0; }
     .hero-frame::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
       background: linear-gradient(90deg, rgba(30, 22, 16, .92) 0%, rgba(30, 22, 16, .78) 28%, rgba(30, 22, 16, .35) 44%, rgba(30, 22, 16, 0) 54%); }
-    .hero-viz :global(.reveal) { aspect-ratio: auto; height: clamp(520px, calc(100svh - 120px), 920px); border: 0; border-radius: 0; box-shadow: none; }
+    /* Frank, Dec 18: photo zoomed out 15%. It sits against the right edge and fades into the dark ground behind the headline. */
+    .hero-frame { background: var(--honey); }
+    .hero-viz :global(.reveal) { aspect-ratio: auto; width: 85%; margin-left: auto; height: calc(clamp(520px, calc(100svh - 120px), 920px) * .85); border: 0; border-radius: 0; box-shadow: none;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%); mask-image: linear-gradient(90deg, transparent 0, #000 22%); }
     .hero-viz :global(.reveal img) { object-position: 50% 78%; }
     .hero-copy { position: absolute; z-index: 4; top: 50%; transform: translateY(-50%); left: 0; right: 0; margin-inline: auto; max-width: var(--max); padding-left: var(--gutter); padding-right: var(--gutter-r); grid-template-columns: minmax(0, min(500px, 40vw)); pointer-events: none; }
     .hero-copy a { pointer-events: auto; }
