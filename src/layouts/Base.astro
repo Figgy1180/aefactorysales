@@ -165,7 +165,7 @@ const onBooking = Astro.url.pathname.startsWith('/book-visit');
         </nav>
         <div class="top-actions">
           <a class="top-phone" href={SITE.phoneHref}>{SITE.phone}</a>
-          <a class="btn btn-line top-est" href="/free-quote/">Get my estimate now</a>
+          <a class="top-est" href="/free-quote/">Get a price</a>
           <a class="btn" href="/book-visit/">Book free design visit</a>
           <details class="menu">
             <summary aria-label="Open menu">Menu</summary>
@@ -173,10 +173,8 @@ const onBooking = Astro.url.pathname.startsWith('/book-visit');
               {PRODUCT_MENU.map((g) => (<><p class="pm-g">{g.group}</p>{g.items.map((i) => <a href={i.href}>{i.label}</a>)}</>))}
               <p class="pm-g">More</p>
               {NAV.map((n) => <a href={n.href}>{n.label}</a>)}
-              <a href="/compare/">Compare options</a>
-              <a href="/faq/">FAQ</a>
               <a href={SITE.phoneHref}>Call {SITE.phone}</a>
-              <a href="/free-quote/">Get my estimate now</a>
+              <a href="/free-quote/">Get a price</a>
               <a class="btn" href="/book-visit/">Book free design visit</a>
             </nav>
           </details>
@@ -197,7 +195,7 @@ const onBooking = Astro.url.pathname.startsWith('/book-visit');
       <div class="wrap">
         <b>Free design &amp; estimate</b>
         <a class="phone" href={SITE.phoneHref}>{SITE.phone}</a>
-        <span class="fc-btns"><a class="btn fc-alt" href="/free-quote/">Get my estimate now</a><a class="btn" href="/book-visit/">Book free design visit</a></span>
+        <span class="fc-btns"><a class="btn" href="/book-visit/">Book free design visit</a><a class="fc-alt" href="/free-quote/">or get a price first</a></span>
       </div>
     </section>
     <footer class="foot blueprint">

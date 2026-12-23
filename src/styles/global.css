@@ -206,7 +206,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .foot-cta a.phone { color: var(--honey); font-weight: 800; font-stretch: 78%; font-size: clamp(1.7rem, 3.4vw, 2.4rem); text-decoration: none; }
 .foot-cta .btn { background: var(--honey); color: var(--yellow); border-color: var(--honey); }
 .foot-cta .fc-btns { display: flex; flex-wrap: wrap; gap: 12px; }
-.foot-cta .btn.fc-alt { background: transparent; color: var(--honey); border: 2px solid var(--honey); }
+.foot-cta .fc-alt { color: var(--honey); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+/* One main button site-wide (Dec 23): Book free design visit. Price and visualizer are text links. */
+.top-est { color: var(--ink); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.top-est:hover { color: var(--yellow); text-decoration: underline; }
 .foot { padding-block: 48px 40px; border-top: 1px solid var(--line); }
 .foot .cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px; }
 .foot h2 { font-weight: 800; font-stretch: 80%; font-size: 1.05rem; text-transform: uppercase; color: var(--yellow); margin-bottom: 12px; }

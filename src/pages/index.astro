@@ -21,13 +21,13 @@ const review = REVIEWS[0];
 const short = (t: string) => (t.split('. ').length > 2 ? t.split('. ').slice(0, 2).join('. ') + '. …' : t);
 
 const screens = [
-  { id: 'hexfold', line: 'Aluminum mesh that folds away. Up to 20 ft, no posts.', img: hexGable, alt: 'Gabled Houston patio opening closed in with Hexfold folding screens' },
-  { id: 'fixed', line: '304 stainless mesh, standard. Our lowest price.', img: fixedPanels, alt: 'Three Fixed Screen panels on a Houston patio room, furniture visible behind the mesh' },
+  { id: 'hexfold', plain: 'Folding screens', line: 'Aluminum mesh that folds away. Up to 20 ft, no posts.', img: hexGable, alt: 'Gabled Houston patio opening closed in with Hexfold folding screens' },
+  { id: 'fixed', plain: 'Fixed screens', line: '304 stainless mesh, standard. Our lowest price.', img: fixedPanels, alt: 'Three Fixed Screen panels on a Houston patio room, furniture visible behind the mesh' },
 ];
 const rooms = [
-  { id: 'clearfixed', line: 'Fixed tinted panels for wind, rain and cool days.', img: clearfixedPhoto, alt: 'Clearfixed tinted polycarbonate panels' },
-  { id: 'clearfold', line: 'Tinted panels that fold away on nice days.', img: pcDoors, alt: 'Clearfold doors in Industrial Blue polycarbonate on a Sugar Land patio' },
-  { id: 'hybrid', line: 'Panels and mesh on one opening. Pick either, any day.', img: hybridRender, alt: 'Render of an AE Hybrid enclosure with polycarbonate panels and mesh', render: true },
+  { id: 'clearfixed', plain: 'Fixed panels', line: 'Fixed tinted panels for wind, rain and cool days.', img: clearfixedPhoto, alt: 'Clearfixed tinted polycarbonate panels' },
+  { id: 'clearfold', plain: 'Folding panels', line: 'Tinted panels that fold away on nice days.', img: pcDoors, alt: 'Clearfold doors in Industrial Blue polycarbonate on a Sugar Land patio' },
+  { id: 'hybrid', plain: 'Panels and screens', line: 'Panels and mesh on one opening. Pick either, any day.', img: hybridRender, alt: 'Render of an AE Hybrid enclosure with polycarbonate panels and mesh', render: true },
 ];
 
 const loops = [
@@ -49,7 +49,7 @@ const V = (n: string) => `/video/loops/${n}`;
         <h1 id="hero-title" class="display"><span class="h1-kicker">Custom metal patio enclosures, built in Houston</span> Keep the bugs out. <span class="y">Let the breeze in.</span></h1>
         <div class="hero-cta">
           <a class="btn btn-big" href="#book">Book free design visit</a>
-          <a class="btn btn-big btn-line" href="/patio-visualizer/">See it on my patio</a>
+          <a class="hero-alt" href="/patio-visualizer/">See it on my patio <span aria-hidden="true">→</span></a>
         </div>
         <a class="hero-link" href="/patio-visualizer/">See it on your own patio <span aria-hidden="true">→</span></a>
       </div>
@@ -96,7 +96,7 @@ const V = (n: string) => `/video/loops/${n}`;
             {screens.map((s) => { const p = byId(s.id); return (
               <li><a class="sys" href={p.href}>
                 <Image src={s.img} alt={s.alt} widths={[400, 700]} sizes="(max-width: 640px) 112px, (max-width: 1000px) 40vw, 300px" loading="lazy" />
-                <span class="sys-name">{p.name}</span>
+                <span class="sys-name">{s.plain}</span><span class="sys-model">{p.name}</span>
                 <span class="sys-line">{s.line}</span>
               </a></li>
             ); })}
@@ -108,7 +108,7 @@ const V = (n: string) => `/video/loops/${n}`;
             {rooms.map((s) => { const p = byId(s.id); return (
               <li><a class="sys" href={p.href}>
                 <span class="sys-img"><Image src={s.img} alt={s.alt} widths={[400, 700]} sizes="(max-width: 640px) 112px, (max-width: 1000px) 30vw, 260px" loading="lazy" />{s.render && <span class="render-tag">Render</span>}</span>
-                <span class="sys-name">{p.name}</span>
+                <span class="sys-name">{s.plain}</span><span class="sys-model">{p.name}</span>
                 <span class="sys-line">{s.line}</span>
               </a></li>
             ); })}
@@ -199,7 +199,9 @@ const V = (n: string) => `/video/loops/${n}`;
   .hero-copy { display: grid; gap: 24px; }
   .hero-copy .display { font-size: clamp(2.3rem, 5vw, 4.2rem); line-height: 1.02; max-width: 13ch; }
   .hero-copy .sub { font-size: 1.15rem; color: var(--ink-2); max-width: 34ch; margin: 0; }
-  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+  .hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin-top: 8px; }
+  .hero-alt { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: var(--yellow); text-underline-offset: 4px; }
+  .hero-alt:hover { color: var(--yellow); }
   .hero-viz { margin: 0; }
   .hero-frame { position: relative; }
   .retouch { position: absolute; right: 12px; bottom: 12px; z-index: 2; font-family: var(--mono); font-size: .7rem; background: rgba(36, 28, 22, .78); color: var(--ink); padding: 4px 8px; border-radius: 4px; pointer-events: none; }
@@ -263,6 +265,7 @@ const V = (n: string) => `/video/loops/${n}`;
   .sys:hover :global(img) { transform: scale(1.03); }
   .sys-name { margin-top: 12px; font-family: var(--font-head); font-weight: 800; font-size: 1.25rem; }
   .sys:hover .sys-name { color: var(--yellow); }
+  .sys-model { font-family: var(--mono); font-size: .8rem; font-weight: 600; color: var(--yellow); letter-spacing: .04em; }
   .sys-price { font-weight: 700; font-size: .95rem; color: var(--yellow); }
   .sys-line { color: var(--ink-2); font-size: .95rem; }
   .sys-foot { margin: clamp(24px, 3vw, 40px) 0 0; }
@@ -329,7 +332,7 @@ const V = (n: string) => `/video/loops/${n}`;
     .film { align-items: end; }
     .sys-list, .sys-list.three { grid-template-columns: minmax(0, 1fr); gap: 16px; }
     .sys { grid-template-columns: 112px minmax(0, 1fr); column-gap: 16px; row-gap: 2px; align-items: start; }
-    .sys > :global(img), .sys > .sys-img { grid-row: 1 / span 3; }
+    .sys > :global(img), .sys > .sys-img { grid-row: 1 / span 4; }
     .sys :global(img) { aspect-ratio: 1 / 1; }
     .sys-name { margin-top: 0; }
     .proof-list { grid-template-columns: minmax(0, 1fr); gap: 0; }
