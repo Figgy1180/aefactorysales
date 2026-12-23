@@ -53,7 +53,12 @@ const plan = (s: { w: number; d: number; sides: number; posts?: number }) => {
       <div class="panel" data-panel="1">
         <div>
           <h2 class="q">How big is your patio?</h2>
-          <p class="hint">Yellow lines are the open sides we fill.</p>
+          <div class="zip-row">
+            <label for="q-zip">Your ZIP code</label>
+            <input id="q-zip" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" aria-describedby="q-zip-help" />
+            <p class="hint" id="q-zip-help">So we can show prices for your area. No name or phone needed.</p>
+          </div>
+          <p class="hint">Then pick your size. Yellow lines are the open sides we fill.</p>
           <div class="opts">
             {SIZES.map((s) => (
               <button type="button" class="opt" data-size={s.id} aria-pressed="false">
@@ -214,6 +219,10 @@ const plan = (s: { w: number; d: number; sides: number; posts?: number }) => {
     $$('[data-use]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.use === preUse)));
   }
 
+  // Prices show only after the visitor gives a ZIP and a patio size (Frank, Dec 23).
+  const zipIn = $<HTMLInputElement>('#q-zip'), zipHelp = $('#q-zip-help');
+  const zipOk = () => /^\d{5}$/.test(zipIn.value.trim());
+  zipIn.addEventListener('input', () => { if (zipOk()) { zipIn.removeAttribute('aria-invalid'); zipHelp.textContent = 'Thanks. Now pick your patio size.'; } });
   function go(n: number) {
     $$('[data-panel]').forEach((p) => (p.hidden = p.dataset.panel !== String(n)));
     $$('.progress li').forEach((li) => {
@@ -270,12 +279,14 @@ const plan = (s: { w: number; d: number; sides: number; posts?: number }) => {
       const nm = p.name.toLowerCase();
       choose(form.querySelector('select[name="project"]'), (t) => (nm === 'hexfold' && t.startsWith('hexfold')) || (nm === 'fixed screen' && t.startsWith('fixed')) || (nm === 'hybrid' && t.startsWith('mix')) || ((nm === 'clearfixed' || nm === 'clearfold') && t.startsWith('3-season')));
       if (s) choose(form.querySelector('select[name="patio_size"]'), (t) => t.startsWith(s.name.toLowerCase()));
+      const fz = form.querySelector<HTMLInputElement>('input[name="zip"]'); if (fz && !fz.value) fz.value = zipIn.value.trim();
     }
   }
 
   root.addEventListener('click', (e) => {
     const t = (e.target as HTMLElement).closest<HTMLElement>('button');
     if (!t) return;
+    if (t.dataset.size && !zipOk()) { zipIn.setAttribute('aria-invalid', 'true'); zipHelp.textContent = 'Please enter your 5-digit ZIP code first.'; zipIn.focus(); return; }
     if (t.dataset.size) { st.size = t.dataset.size === 'x' ? undefined : t.dataset.size; $$('[data-size]').forEach((b) => b.setAttribute('aria-pressed', String(b === t))); go(preUse && st.use === preUse ? 3 : 2); }
     else if (t.dataset.use) { st.use = t.dataset.use; $$('[data-use]').forEach((b) => b.setAttribute('aria-pressed', String(b === t))); go(3); }
     else if (t.dataset.pick) pick(t.dataset.pick);
@@ -286,4 +297,8 @@ const plan = (s: { w: number; d: number; sides: number; posts?: number }) => {
 <style>
   .quiz-visit, .quiz-screens { background: var(--honey-2); border: 1px solid rgba(251, 245, 236, .08); border-top: 3px solid var(--yellow); border-radius: 12px; padding: 24px; box-shadow: var(--shadow); display: grid; gap: 16px; }
   .opt:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+  .zip-row { display: grid; gap: 8px; max-width: 320px; margin-block: 16px 24px; }
+  .zip-row label { font-weight: 700; }
+  .zip-row input { min-height: 48px; padding: 8px 16px; font: inherit; font-size: 1.1rem; background: var(--honey); color: var(--ink); border: 2px solid var(--yellow); border-radius: var(--radius); }
+  .zip-row input[aria-invalid="true"] { border-color: #FF8A65; }
 </style>

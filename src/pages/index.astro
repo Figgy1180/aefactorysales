@@ -97,7 +97,6 @@ const V = (n: string) => `/video/loops/${n}`;
               <li><a class="sys" href={p.href}>
                 <Image src={s.img} alt={s.alt} widths={[400, 700]} sizes="(max-width: 640px) 112px, (max-width: 1000px) 40vw, 300px" loading="lazy" />
                 <span class="sys-name">{p.name}</span>
-                <span class="sys-price">From ${p.msrp}/sq ft installed</span>
                 <span class="sys-line">{s.line}</span>
               </a></li>
             ); })}
@@ -110,14 +109,13 @@ const V = (n: string) => `/video/loops/${n}`;
               <li><a class="sys" href={p.href}>
                 <span class="sys-img"><Image src={s.img} alt={s.alt} widths={[400, 700]} sizes="(max-width: 640px) 112px, (max-width: 1000px) 30vw, 260px" loading="lazy" />{s.render && <span class="render-tag">Render</span>}</span>
                 <span class="sys-name">{p.name}</span>
-                <span class="sys-price">From ${p.msrp}/sq ft installed</span>
                 <span class="sys-line">{s.line}</span>
               </a></li>
             ); })}
           </ul>
         </div>
       </div>
-      <p class="sys-foot"><a href="/pricing/">See prices for your patio size →</a></p>
+      <p class="sys-foot"><a href="/free-quote/">Get a price for your patio size →</a></p>
     </div>
   </section>
 
