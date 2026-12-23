@@ -10,25 +10,25 @@
 
 :root {
   /* color */
-  --honey: #312C29;        /* base: warm charcoal (10% lighter than #2A2522, Dec 18) */
-  --honey-2: #3E3833;      /* raised panel on honey */
-  --honey-3: #4F4741;      /* hover / input fill */
+  --honey: #3A2819;        /* base: warm honey-brown (Dec 23 warm pass; was charcoal #312C29) */
+  --honey-2: #4A3524;      /* raised panel on honey */
+  --honey-3: #5C4430;      /* hover / input fill */
   --yellow: #F2C230;       /* lines, accents, primary action */
   --yellow-hi: #FFD24A;
-  --cream: #F8F6F2;        /* light bands: calm warm white (was #F3E6D3) */
-  --cream-2: #EFEBE4;
+  --cream: #FBF1E1;        /* light bands: calm warm white (was #F3E6D3) */
+  --cream-2: #F3E4CC;
   --ink: #FBF5EC;          /* text on honey */
-  --ink-2: #E3D2BA;        /* secondary text on honey */
+  --ink-2: #EEDBBE;        /* secondary text on honey */
   --paper-ink: #2A2522;    /* text on cream */
   --paper-2: #574D45;      /* secondary text on cream */
-  --paper-line: #DDD5C9;
+  --paper-line: #E6D3B5;
   --shadow: 0 1px 2px rgba(20, 16, 12, .08), 0 10px 28px rgba(20, 16, 12, .14);
   --radius: 6px;
   --line: rgba(242, 194, 48, 0.4);
   --grid: rgba(242, 194, 48, 0.07);
   /* One honeycomb for the whole site: same size and line weight everywhere. Yellow on dark bands, gold on light bands. */
   --hive-size: 55.43px 96px;
-  --hive-on-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='27.713' height='48' viewBox='0 0 27.713 48'%3E%3Cpath d='M13.856 0L27.713 8V24L13.856 32L0 24V8ZM13.856 32V48' fill='none' stroke='%23F2C230' stroke-opacity='.16' stroke-width='.8'/%3E%3C/svg%3E");
+  --hive-on-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='27.713' height='48' viewBox='0 0 27.713 48'%3E%3Cpath d='M13.856 0L27.713 8V24L13.856 32L0 24V8ZM13.856 32V48' fill='none' stroke='%23F2C230' stroke-opacity='.22' stroke-width='.8'/%3E%3C/svg%3E");
   --hive-on-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='27.713' height='48' viewBox='0 0 27.713 48'%3E%3Cpath d='M13.856 0L27.713 8V24L13.856 32L0 24V8ZM13.856 32V48' fill='none' stroke='%23B8901A' stroke-opacity='.3' stroke-width='.8'/%3E%3C/svg%3E");
 
   /* type */
@@ -104,6 +104,9 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--font-head); text-wrap: balance; l
 /* layout */
 .wrap { max-width: var(--max); margin-inline: auto; padding-left: var(--gutter); padding-right: var(--gutter-r); }
 .band { padding-block: var(--sec); position: relative; }
+/* Warm light (Dec 23): soft amber glow so the dark bands feel lit, not empty. */
+body, .band:not(.on-paper):not(.raised), .hero { background-image: radial-gradient(ellipse 70% 60% at 100% 0%, rgba(255, 176, 64, .13), transparent 70%), radial-gradient(ellipse 60% 70% at 0% 100%, rgba(214, 120, 40, .12), transparent 70%); }
+.on-paper { background-image: radial-gradient(ellipse 70% 80% at 100% 0%, rgba(242, 194, 48, .12), transparent 70%); }
 .band-tight { padding-block: clamp(40px, 6vw, 64px); }
 .on-paper { background: var(--cream); color: var(--paper-ink); }
 .raised { background: var(--honey-2); }
@@ -459,7 +462,7 @@ b, strong { font-stretch: 100%; }
 .hexlist li { position: relative; padding-left: 24px; }
 .hexlist li::before { content: ""; position: absolute; left: 2px; top: .38em; width: 12px; height: 14px; background: var(--yellow); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
 .on-white .hexlist li::before, .on-paper .hexlist li::before { background: #C9A227; }
-.hive-dark::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='27.713' height='48' viewBox='0 0 27.713 48'%3E%3Cpath d='M13.856 0L27.713 8V24L13.856 32L0 24V8ZM13.856 32V48' fill='none' stroke='%23F2C230' stroke-opacity='.16' stroke-width='.8'/%3E%3C/svg%3E"); opacity: 1;
+.hive-dark::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='27.713' height='48' viewBox='0 0 27.713 48'%3E%3Cpath d='M13.856 0L27.713 8V24L13.856 32L0 24V8ZM13.856 32V48' fill='none' stroke='%23F2C230' stroke-opacity='.22' stroke-width='.8'/%3E%3C/svg%3E"); opacity: 1;
   -webkit-mask-image: radial-gradient(ellipse 55% 80% at 0% 100%, #000 0%, transparent 75%); mask-image: radial-gradient(ellipse 55% 80% at 0% 100%, #000 0%, transparent 75%); }
 .hex-num { display: inline-grid; place-items: center; width: 40px; height: 46px; background: var(--yellow); color: var(--honey); font-family: var(--font-head); font-weight: 800; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
 
