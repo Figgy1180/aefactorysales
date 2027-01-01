@@ -375,7 +375,7 @@ export const NAV = [
   { href: '/projects/', label: 'Projects' },
   { href: '/patio-visualizer/', label: 'Visualizer' },
   { href: '/why-ae/', label: 'Why AE' },
-  { href: '/learn/', label: 'Learn' },
+  { href: '/learn/', label: 'FAQ & Specs' },
 ];
 
 // Public social profiles (footer icons + schema sameAs). Add Yelp once its public page link is confirmed.

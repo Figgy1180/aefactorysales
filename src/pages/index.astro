@@ -1,6 +1,6 @@
 ---
 // Homepage, Dec 2026 redesign. Slicker and to the point: one idea per section, open layout, real video.
-// Order: hero (real before/after slider), three proof points, factory film band, five systems,
+// Order: hero (before/after slider, illustration), three proof points, factory film band, five systems,
 // how we build (loops), real patios + review, free design visit.
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
@@ -9,8 +9,8 @@ import QuickBook from '../components/QuickBook.astro';
 import RevealSlider from '../components/RevealSlider.astro';
 import { REVIEWS } from '../data/reviews';
 import { SITE, byId } from '../data/site';
-import heroClosed from '../assets/hero/gable-front-closed.jpg';
-import heroOpen from '../assets/hero/gable-front-open.jpg';
+import heroClosed from '../assets/hero/outdoor-kitchen-closed.jpg';
+import heroOpen from '../assets/hero/outdoor-kitchen-open.jpg';
 import clearfixedPhoto from '../assets/photos/clearfixed-polycarbonate-panels.jpg';
 import hybridRender from '../assets/renders/hybrid-concept.jpg';
 import pcDoors from '../assets/projects/p37/3-inside-doors-closed.jpg';
@@ -42,7 +42,7 @@ const V = (n: string) => `/video/loops/${n}`;
   title="Custom Metal Patio Enclosures & Screens in Houston | AE"
   description="Custom metal screens and polycarbonate 3-season rooms for your existing patio, made to measure in our Houston factory and installed by our own crew."
 >
-  <!-- 1. Hero: a real install, closed and open -->
+  <!-- 1. Hero: illustration (Jan 1, Frank's images), closed and open, labeled Illustration -->
   <section class="hero blueprint" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
       <div class="hero-copy">
@@ -55,8 +55,8 @@ const V = (n: string) => `/video/loops/${n}`;
       </div>
       <figure class="hero-viz">
         <div class="hero-frame">
-          <RevealSlider id="hero-reveal" eager region={[0.52, 0.907, 0.392, 0.916]} sizes="(max-width: 900px) 100vw, 100vw" closed={heroClosed} open={heroOpen} alt="Freestanding patio room in Houston, built and installed by AE (photo retouched to remove yard items and power lines)" />
-          <span class="retouch">Retouched photo</span>
+          <RevealSlider id="hero-reveal" eager region={[0.23, 0.928, 0.204, 0.827]} sizes="(max-width: 900px) 100vw, 100vw" closed={heroClosed} open={heroOpen} alt="Illustration of a covered patio with an outdoor kitchen and dining table, its wide opening closed with black folding metal screens that meet in the middle" />
+          <span class="retouch">Illustration</span>
         </div>
         <figcaption class="viz-cap"><span class="kicker"><span class="hexdot" aria-hidden="true"></span>Made and installed in Houston</span><span class="sub">Screens and 3-season rooms built in our Houston factory and installed by our own crew.</span></figcaption>
       </figure>
@@ -214,7 +214,7 @@ const V = (n: string) => `/video/loops/${n}`;
     .hero-frame { background: var(--honey); }
     .hero-viz :global(.reveal) { aspect-ratio: auto; width: 85%; margin-left: auto; height: calc(clamp(520px, calc(100svh - 120px), 920px) * .85); border: 0; border-radius: 0; box-shadow: none;
       -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%); mask-image: linear-gradient(90deg, transparent 0, #000 22%); }
-    .hero-viz :global(.reveal img) { object-position: 50% 78%; }
+    .hero-viz :global(.reveal img) { object-position: 50% 55%; }
     .hero-copy { position: absolute; z-index: 4; top: 50%; transform: translateY(-50%); left: 0; right: 0; margin-inline: auto; max-width: var(--max); padding-left: var(--gutter); padding-right: var(--gutter-r); grid-template-columns: minmax(0, min(500px, 40vw)); pointer-events: none; }
     .hero-copy a { pointer-events: auto; }
     .hero-copy .display { text-shadow: 0 2px 18px rgba(0, 0, 0, .5); font-size: clamp(2.4rem, 4.4vw, 4.2rem); }
@@ -318,7 +318,7 @@ const V = (n: string) => `/video/loops/${n}`;
     .hero-frame { margin-inline: 0; }
     .hero-frame::after { content: ""; position: absolute; inset: 0 0 auto 0; border-radius: 14px 14px 0 0; height: 48%; z-index: 3; pointer-events: none; background: linear-gradient(180deg, rgba(30, 22, 16, .88) 0%, rgba(30, 22, 16, .55) 55%, rgba(30, 22, 16, 0) 100%); }
     .hero-viz :global(.reveal) { aspect-ratio: auto; height: calc((100svh - 128px) * .82); min-height: 420px; max-height: 640px; border: 0; border-radius: 14px; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
-    .hero-viz :global(.reveal img) { object-position: 83% 60%; }
+    .hero-viz :global(.reveal img) { object-position: 62% 60%; }
     .hero-viz :global(.r-tag) { display: none; }
     .retouch { font-size: .6rem; padding: 2px 8px; right: 8px; bottom: 8px; opacity: .85; }
     .viz-cap { margin-top: 16px; gap: 8px; }
