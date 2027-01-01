@@ -3,7 +3,8 @@
 import { Image } from 'astro:assets';
 import { PROJECTS, photos, altFor, fit } from '../data/projects';
 import doors from '../assets/photos/fixed-screen-doors-closed.jpg';
-const pick: { id: string; shape: string; photo?: string; label?: string }[] = [
+const { limit } = Astro.props as { limit?: number };
+const pickAll: { id: string; shape: string; photo?: string; label?: string }[] = [
   { id: 'p36', shape: 'tall', photo: '1-outside-closed' },
   { id: 'p35', shape: 'wide', photo: '1-wide' },
   { id: 'p6', shape: '', photo: '1-kitchen-inside' },
@@ -12,6 +13,8 @@ const pick: { id: string; shape: string; photo?: string; label?: string }[] = [
   { id: 'p4', shape: '', photo: '1-front' },
   { id: 'p37', shape: 'wide', photo: '1-outside-doors', label: 'Screens and polycarbonate doors' },
 ];
+// Homepage shows 4 same-size tiles (Jan 1); other pages show the full mosaic.
+const pick = limit ? ['p36', 'p35', 'p34', 'p37'].map((id) => ({ ...pickAll.find((t) => t.id === id)!, shape: '' })) : pickAll;
 const tiles = pick.map((t) => {
   const p = PROJECTS.find((x) => x.id === t.id)!;
   const ph = photos(p);
@@ -19,22 +22,23 @@ const tiles = pick.map((t) => {
   return { ...t, p, img };
 }).filter((t) => t.img);
 ---
-<div class="mosaic">
+<div class={`mosaic${limit ? ' compact' : ''}`}>
   {tiles.map((t) => (
     <a class={`tile ${t.shape}`} href={`/projects/${t.p.slug}/`}>
       <Image src={t.img.img} widths={fit([480, 800, 1200], t.img.img)} sizes={t.shape === 'wide' ? '(max-width: 760px) 100vw, 580px' : '(max-width: 760px) 50vw, 290px'} alt={altFor(t.p, t.img.caption)} loading="lazy" />
       <span class="cap"><b>{t.label ?? t.p.title}</b><span>{t.p.city}, TX</span></span>
     </a>
   ))}
-  <a class="tile wide" href="/patio-screens/fixed-screen/">
+  {!limit && <a class="tile wide" href="/patio-screens/fixed-screen/">
     <Image src={doors} widths={fit([480, 800, 1200], doors)} sizes="(max-width: 760px) 100vw, 580px" alt="French doors with AE retractable screen doors closed" loading="lazy" />
     <span class="cap"><b>Retractable screen doors</b><span>Houston, TX</span></span>
-  </a>
+  </a>}
 </div>
 
 <style>
   .mosaic { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(180px, 20vw, 270px); grid-auto-flow: dense; gap: 12px; }
   .tile { position: relative; overflow: hidden; display: block; background: var(--honey-2); color: var(--ink); text-decoration: none; }
+  .mosaic.compact { grid-auto-rows: clamp(220px, 24vw, 320px); }
   .tile.tall { grid-row: span 2; }
   .tile.wide { grid-column: span 2; }
   .tile :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(.2,.7,.2,1); }

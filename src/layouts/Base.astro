@@ -106,6 +106,7 @@ const allSchema = [business, ...(breadcrumb ? [breadcrumb] : []), ...schema];
 const isCurrent = (href: string) => path === href || path === href.replace(/\/$/, '') || path === href.replace(/\/$/, '.html');
 const onEstimate = Astro.url.pathname.startsWith('/free-quote');
 const onBooking = Astro.url.pathname.startsWith('/book-visit');
+const onHome = Astro.url.pathname === '/';
 ---
 <!doctype html>
 <html lang="en-US">
@@ -191,13 +192,13 @@ const onBooking = Astro.url.pathname.startsWith('/book-visit');
       <slot />
     </main>
 
-    <section class="foot-cta" aria-label="Free design and estimate">
+    {!onHome && <section class="foot-cta" aria-label="Free design and estimate">
       <div class="wrap">
         <b>Free design &amp; estimate</b>
         <a class="phone" href={SITE.phoneHref}>{SITE.phone}</a>
         <span class="fc-btns"><a class="btn" href="/book-visit/">Book free design visit</a><a class="fc-alt" href="/free-quote/">or get a price first</a></span>
       </div>
-    </section>
+    </section>}
     <footer class="foot blueprint">
       <div class="wrap">
         <div class="cols">
@@ -233,7 +234,7 @@ const onBooking = Astro.url.pathname.startsWith('/book-visit');
               <li><a href="/compare/">Compare options</a></li>
               <li><a href="/learn/">Learn: specs and care</a></li>
               <li><a href="/book-visit/">Book free design visit</a></li>
-              <li><a href="/free-quote/">Get my estimate now</a></li>
+              <li><a href="/free-quote/">Get a price</a></li>
               <li><a href="/guides/">Guides</a></li>
               <li><a href="/faq/">FAQ</a></li>
               <li><a href="/service-area/">Service area</a></li>
