@@ -214,9 +214,10 @@ const V = (n: string) => `/video/loops/${n}`;
     .hero-viz :global(.reveal) { aspect-ratio: auto; width: 100%; height: clamp(520px, calc(100svh - 79px), 1200px); border: 0; border-radius: 0; box-shadow: none;
       -webkit-mask-image: linear-gradient(180deg, #000 84%, transparent 100%); mask-image: linear-gradient(180deg, #000 84%, transparent 100%); }
     .hero-viz :global(.reveal img) { object-position: 50% 60%; }
-    .hero-copy { position: absolute; z-index: 4; top: 50%; transform: translateY(-50%); left: 0; right: 0; margin-inline: auto; max-width: var(--max); padding-left: var(--gutter); padding-right: var(--gutter-r); grid-template-columns: minmax(0, min(500px, 40vw)); pointer-events: none; }
+    /* Jan 1: headline block sits higher and further left, and always ends before the screened opening (which starts at about 35% of the width). */
+    .hero-copy { position: absolute; z-index: 4; top: 42%; transform: translateY(-50%); left: 0; right: auto; width: 31vw; padding-left: clamp(24px, 4vw, 64px); padding-right: 0; grid-template-columns: minmax(0, 1fr); pointer-events: none; }
     .hero-copy a { pointer-events: auto; }
-    .hero-copy .display { text-shadow: 0 2px 18px rgba(0, 0, 0, .5); font-size: clamp(2.4rem, 4.4vw, 4.2rem); }
+    .hero-copy .display { text-shadow: 0 2px 18px rgba(0, 0, 0, .5); font-size: clamp(2.1rem, 3.5vw, 4rem); }
     .h1-kicker { text-shadow: 0 1px 10px rgba(0, 0, 0, .6); }
     .hero .viz-cap { max-width: var(--max); padding-left: var(--gutter); padding-right: var(--gutter-r); margin: -96px auto 0; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 16px; }
     .viz-cap .sub { max-width: none; }
