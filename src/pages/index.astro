@@ -307,12 +307,15 @@ const V = (n: string) => `/video/loops/${n}`;
   }
   @media (max-width: 640px) {
     /* Phone hero: the slider fills the screen and the headline sits on the photo */
-    .hero { padding-block: 24px 32px; }
+    .hero { padding-block: 32px 40px; }
+    /* Jan 1: the keyword line stays in the heading for Google but is hidden on phones to give the hero room. */
+    .h1-kicker { display: none; }
     .hero-grid { position: relative; row-gap: 0; }
-    .hero-copy { position: absolute; z-index: 4; top: 0; left: 0; right: 0; padding: 24px calc(var(--gutter-r) + 16px) 0 calc(var(--gutter) + 16px); gap: 12px; pointer-events: none; }
+    .hero-copy { position: absolute; z-index: 4; top: 0; left: 0; right: 0; padding: 32px calc(var(--gutter-r) + 24px) 0 calc(var(--gutter) + 24px); gap: 24px; pointer-events: none; }
     .hero-copy .display { font-size: clamp(2.1rem, 9.5vw, 2.7rem); text-shadow: 0 2px 14px rgba(0, 0, 0, .45); }
     .hero-cta { display: none; }
-    .hero-link { display: inline-block; justify-self: start; pointer-events: auto; padding-block: 8px; color: var(--yellow); font-weight: 700; font-size: 1.05rem; text-decoration: none; text-shadow: 0 1px 8px rgba(0, 0, 0, .6); }
+    .hero-link { display: inline-flex; align-items: center; gap: 8px; justify-self: start; pointer-events: auto; min-height: 48px; padding: 12px 24px; border: 2px solid var(--yellow); border-radius: 999px; background: rgba(30, 22, 16, .72); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: var(--yellow); font-weight: 800; font-size: 1.05rem; text-decoration: none; box-shadow: 0 6px 20px rgba(0, 0, 0, .35); }
+    .hero-link:active { background: var(--yellow); color: var(--honey); }
     .hero-link span { display: inline-block; transition: transform .2s; }
     .hero-link:hover span { transform: translateX(4px); }
     .hero-frame { margin-inline: 0; }
@@ -321,10 +324,10 @@ const V = (n: string) => `/video/loops/${n}`;
     .hero-viz :global(.reveal img) { object-position: 62% 60%; }
     .hero-viz :global(.r-tag) { display: none; }
     .retouch { font-size: .6rem; padding: 2px 8px; right: 8px; bottom: 8px; opacity: .85; }
-    .viz-cap { margin-top: 16px; gap: 8px; }
+    .viz-cap { margin-top: 24px; gap: 12px; }
     .viz-cap .kicker { font-size: .62rem; letter-spacing: .06em; gap: 8px; }
     .viz-cap .kicker .hexdot { width: 8px; height: 9px; }
-    .viz-cap .sub { font-size: .84rem; }
+    .viz-cap .sub { font-size: .9rem; line-height: 1.55; }
     .film-shade { background: linear-gradient(180deg, rgba(36, 28, 22, .55) 0%, rgba(36, 28, 22, .9) 60%, rgba(36, 28, 22, .95) 100%); }
     .film { align-items: end; }
     .sys-list, .sys-list.three { grid-template-columns: minmax(0, 1fr); gap: 16px; }
