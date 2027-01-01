@@ -159,6 +159,14 @@ body, .band:not(.on-paper):not(.raised), .hero { background-image: radial-gradie
 @media (prefers-reduced-motion: reduce) { .lights i { animation: none; } }
 .season-bar span { margin-right: 4px; }
 .top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; background: var(--honey); border-bottom: 2px solid var(--yellow); }
+/* Frosted header (Jan 1): see-through and blurred over the page while scrolling; solid where blur isn't supported. */
+@supports ((backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px))) {
+  .top { background: rgba(58, 40, 25, .8); -webkit-backdrop-filter: blur(12px) saturate(1.2); backdrop-filter: blur(12px) saturate(1.2); }
+}
+/* Gentle fade-in on scroll (Jan 1). Only added by script, and never when reduced motion is on. */
+.rv { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.2, .7, .2, 1); }
+.rv.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 31; background: var(--honey); }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 12px; }
 .brand { flex: none; display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; }
