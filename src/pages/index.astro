@@ -56,9 +56,8 @@ const V = (n: string) => `/video/loops/${n}`;
       <figure class="hero-viz">
         <div class="hero-frame">
           <RevealSlider id="hero-reveal" eager region={[0.23, 0.928, 0.204, 0.827]} sizes="(max-width: 900px) 100vw, 100vw" closed={heroClosed} open={heroOpen} alt="Illustration of a covered patio with an outdoor kitchen and dining table, its wide opening closed with black folding metal screens that meet in the middle" />
-          <span class="retouch">Illustration</span>
         </div>
-        <figcaption class="viz-cap"><span class="kicker"><span class="hexdot" aria-hidden="true"></span>Made and installed in Houston</span><span class="sub">Screens and 3-season rooms built in our Houston factory and installed by our own crew.</span></figcaption>
+        <figcaption class="viz-cap"><span class="kicker"><span class="hexdot" aria-hidden="true"></span>Made and installed in Houston</span><span class="sub">Screens and 3-season rooms built in our Houston factory and installed by our own crew. <span class="illus">Photo above is an illustration.</span></span></figcaption>
       </figure>
     </div>
   </section>
@@ -200,6 +199,7 @@ const V = (n: string) => `/video/loops/${n}`;
   .hero-alt:hover { color: var(--yellow); }
   .hero-viz { margin: 0; }
   .hero-frame { position: relative; }
+  .illus { color: var(--ink-2); opacity: .8; font-size: .85em; white-space: nowrap; }
   .retouch { position: absolute; right: 12px; bottom: 12px; z-index: 2; font-family: var(--mono); font-size: .7rem; background: rgba(36, 28, 22, .78); color: var(--ink); padding: 4px 8px; border-radius: 4px; pointer-events: none; }
   .hero-viz :global(.reveal) { aspect-ratio: 32 / 19; border-radius: 14px; border-width: 2px; box-shadow: 0 24px 60px rgba(0, 0, 0, .35); }
   .hero-link { display: none; }
