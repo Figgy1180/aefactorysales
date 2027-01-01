@@ -257,7 +257,7 @@ const onHome = Astro.url.pathname === '/';
         </div>
         <p class="small">
           Serving Houston and the greater Houston area. Warranty: lifetime on the frame for the original owner (not transferable), 5 years on parts, installed and maintained by the manufacturer (covers normal wear and tear; excludes accidents, intentional damage and acts of God).
-          Prices and details updated {SITE.updated}. © {new Date().getFullYear()} {SITE.name}.
+          {onHome && 'The photo at the top of this page is an illustration. '}Prices and details updated {SITE.updated}. © {new Date().getFullYear()} {SITE.name}.
         </p>
       </div>
     </footer>
