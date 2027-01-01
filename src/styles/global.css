@@ -218,6 +218,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 /* One main button site-wide (Dec 23): Book free design visit. Price and visualizer are text links. */
 .top-est { color: var(--ink); font-weight: 700; text-decoration: none; white-space: nowrap; }
 .top-est:hover { color: var(--yellow); text-decoration: underline; }
+/* Secondary action next to the one main button: a text link, not a second button. */
+.link-alt { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: var(--yellow); text-underline-offset: 4px; }
+.link-alt:hover { color: var(--yellow); }
 .foot { padding-block: 48px 40px; border-top: 1px solid var(--line); }
 .foot .cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px; }
 .foot h2 { font-weight: 800; font-stretch: 80%; font-size: 1.05rem; text-transform: uppercase; color: var(--yellow); margin-bottom: 12px; }

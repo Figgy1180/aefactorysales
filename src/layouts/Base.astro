@@ -261,7 +261,7 @@ const onHome = Astro.url.pathname === '/';
         </p>
       </div>
     </footer>
-    <nav class={`callbar${onEstimate || onBooking ? ' two' : ''}`} aria-label="Quick contact"><a href={SITE.phoneHref}>Call</a>{!onEstimate && <a href="/free-quote/">Get estimate</a>}{!onBooking && <a href="/book-visit/">Book design visit</a>}</nav>
+    <nav class={`callbar${onEstimate || onBooking ? ' two' : ''}`} aria-label="Quick contact"><a href={SITE.phoneHref}>Call</a>{!onEstimate && <a href="/free-quote/">Get a price</a>}{!onBooking && <a href="/book-visit/">Book design visit</a>}</nav>
     <script>
     import { captureSource } from '../scripts/source';
     captureSource();
