@@ -55,9 +55,9 @@ const V = (n: string) => `/video/loops/${n}`;
       </div>
       <figure class="hero-viz">
         <div class="hero-frame">
-          <RevealSlider id="hero-reveal" eager region={[0.107, 0.917, 0.092, 0.844]} sizes="(max-width: 900px) 100vw, 100vw" closed={heroClosed} open={heroOpen} alt="Illustration of a covered patio with an outdoor kitchen and dining table, its wide opening closed with black folding metal screens that meet in the middle" />
+          <RevealSlider id="hero-reveal" eager region={[0.347, 0.939, 0.252, 0.773]} sizes="(max-width: 900px) 100vw, 100vw" closed={heroClosed} open={heroOpen} alt="Illustration of a covered patio with an outdoor kitchen and dining table, its wide opening closed with black folding metal screens that meet in the middle" />
+          <span class="illus-note">Illustration</span>
         </div>
-        <figcaption class="viz-cap"><span class="kicker"><span class="hexdot" aria-hidden="true"></span>Made and installed in Houston</span><span class="sub">Screens and 3-season rooms built in our Houston factory and installed by our own crew. <span class="illus">Photo above is an illustration.</span></span></figcaption>
       </figure>
     </div>
   </section>
@@ -199,25 +199,23 @@ const V = (n: string) => `/video/loops/${n}`;
   .hero-alt:hover { color: var(--yellow); }
   .hero-viz { margin: 0; }
   .hero-frame { position: relative; }
-  .illus { color: var(--ink-2); opacity: .8; font-size: .85em; white-space: nowrap; }
+  .illus-note { position: absolute; right: 16px; bottom: 16px; z-index: 5; font-family: var(--mono); font-size: .68rem; letter-spacing: .04em; color: #fff; text-shadow: 0 1px 4px rgba(0, 0, 0, .9); pointer-events: none; }
   .retouch { position: absolute; right: 12px; bottom: 12px; z-index: 2; font-family: var(--mono); font-size: .7rem; background: rgba(36, 28, 22, .78); color: var(--ink); padding: 4px 8px; border-radius: 4px; pointer-events: none; }
   .hero-viz :global(.reveal) { aspect-ratio: 32 / 19; border-radius: 14px; border-width: 2px; box-shadow: 0 24px 60px rgba(0, 0, 0, .35); }
   .hero-link { display: none; }
   /* Desktop hero (Frank, Dec 8): the photo fills the screen width; only the folding bay slides. */
   @media (min-width: 901px) {
     .hero { padding-block: 0; border-bottom: 0; }
-    .hero { padding-bottom: 48px; }
     .hero .hero-grid { display: block; position: relative; max-width: none; padding-inline: 0; }
+    /* Jan 1: a light shade behind the headline only, so the left side stays bright. */
     .hero-frame::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
-      background: linear-gradient(90deg, rgba(30, 22, 16, .92) 0%, rgba(30, 22, 16, .78) 28%, rgba(30, 22, 16, .35) 44%, rgba(30, 22, 16, 0) 54%); }
-    /* Frank, Jan 1: photo fills the first screen under the header. Dec 18: zoomed out 15%. It sits against the right edge and fades into the dark ground behind the headline. */
+      background: linear-gradient(90deg, rgba(30, 22, 16, .7) 0%, rgba(30, 22, 16, .5) 30%, rgba(30, 22, 16, .12) 46%, rgba(30, 22, 16, 0) 56%); }
+    /* Jan 1: the photo (live scale) is extended on the left with a soft blur of itself and fills the first screen.
+       The bottom fades into the next section, so there is no hard edge. */
+    .hero-viz :global(.reveal) { aspect-ratio: auto; width: 100%; height: clamp(520px, calc(100svh - 79px), 1200px); border: 0; border-radius: 0; box-shadow: none;
+      -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent 100%); mask-image: linear-gradient(180deg, #000 82%, transparent 100%); }
+    .hero-viz :global(.reveal img) { object-position: 100% 50%; }
     .hero-frame { background: var(--honey); }
-    .hero-viz :global(.reveal) { aspect-ratio: auto; width: 85%; margin-left: auto; height: clamp(520px, calc(100svh - 79px), 1200px); border: 0; border-radius: 0; box-shadow: none;
-      /* Fades in from the left and out at the bottom, so the photo melts into the caption band (Jan 1). */
-      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%), linear-gradient(180deg, #000 72%, transparent 100%); -webkit-mask-composite: source-in;
-      mask-image: linear-gradient(90deg, transparent 0, #000 22%), linear-gradient(180deg, #000 72%, transparent 100%); mask-composite: intersect; }
-    .hero .viz-cap { position: relative; z-index: 5; }
-    .hero-viz :global(.reveal img) { object-position: 88% 50%; }
     .hero-copy { position: absolute; z-index: 4; top: 50%; transform: translateY(-50%); left: 0; right: 0; margin-inline: auto; max-width: var(--max); padding-left: var(--gutter); padding-right: var(--gutter-r); grid-template-columns: minmax(0, min(500px, 40vw)); pointer-events: none; }
     .hero-copy a { pointer-events: auto; }
     .hero-copy .display { text-shadow: 0 2px 18px rgba(0, 0, 0, .5); font-size: clamp(2.4rem, 4.4vw, 4.2rem); }
@@ -247,7 +245,9 @@ const V = (n: string) => `/video/loops/${n}`;
   .film { position: relative; min-height: clamp(420px, 56vw, 640px); display: grid; align-items: center; overflow: hidden; color: #fff; }
   .film-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .film-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(36, 28, 22, .88) 0%, rgba(36, 28, 22, .55) 45%, rgba(36, 28, 22, .1) 100%); }
-  .film-copy { position: relative; width: 100%; display: grid; gap: 16px; justify-items: start; padding-block: 64px; }
+  /* Jan 1: the factory video fades in from the hero above, no hard edge. */
+  .film::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 160px; z-index: 1; pointer-events: none; background: linear-gradient(180deg, var(--honey) 0%, rgba(58, 40, 25, 0) 100%); }
+  .film-copy { z-index: 2; position: relative; width: 100%; display: grid; gap: 16px; justify-items: start; padding-block: 64px; }
   .film-copy .h2 { max-width: 14ch; font-size: clamp(2rem, 4.4vw, 3.4rem); line-height: 1.05; }
   .film-copy .lede { color: rgba(255, 255, 255, .85); margin: 0; }
   .film-copy .btn-line { color: #fff; border-color: rgba(255, 255, 255, .7); }
@@ -324,9 +324,9 @@ const V = (n: string) => `/video/loops/${n}`;
     .hero-frame { margin-inline: 0; }
     .hero-frame::after { content: ""; position: absolute; inset: 0 0 auto 0; border-radius: 14px 14px 0 0; height: 48%; z-index: 3; pointer-events: none; background: linear-gradient(180deg, rgba(30, 22, 16, .88) 0%, rgba(30, 22, 16, .55) 55%, rgba(30, 22, 16, 0) 100%); }
     .hero-viz :global(.reveal) { aspect-ratio: auto; height: calc((100svh - 128px) * .82); min-height: 420px; max-height: 640px; border: 0; border-radius: 14px; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
-    .hero-viz :global(.reveal img) { object-position: 50% 55%; }
+    .hero-viz :global(.reveal img) { object-position: 70% 55%; }
     .hero-viz :global(.r-tag) { display: none; }
-    .retouch { font-size: .6rem; padding: 2px 8px; right: 8px; bottom: 8px; opacity: .85; }
+    .illus-note { right: 12px; bottom: 10px; font-size: .62rem; }
     .viz-cap { margin-top: 24px; gap: 12px; }
     .viz-cap .kicker { font-size: .62rem; letter-spacing: .06em; gap: 8px; }
     .viz-cap .kicker .hexdot { width: 8px; height: 9px; }
