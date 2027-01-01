@@ -55,7 +55,7 @@ const V = (n: string) => `/video/loops/${n}`;
       </div>
       <figure class="hero-viz">
         <div class="hero-frame">
-          <RevealSlider id="hero-reveal" eager region={[0.23, 0.928, 0.204, 0.827]} sizes="(max-width: 900px) 100vw, 100vw" closed={heroClosed} open={heroOpen} alt="Illustration of a covered patio with an outdoor kitchen and dining table, its wide opening closed with black folding metal screens that meet in the middle" />
+          <RevealSlider id="hero-reveal" eager region={[0.355, 0.938, 0.169, 0.713]} sizes="(max-width: 900px) 100vw, 100vw" closed={heroClosed} open={heroOpen} alt="Illustration of a covered patio with an outdoor kitchen and dining table, its wide opening closed with black folding metal screens that meet in the middle" />
         </div>
       </figure>
     </div>
@@ -206,15 +206,14 @@ const V = (n: string) => `/video/loops/${n}`;
   @media (min-width: 901px) {
     .hero { padding-block: 0; border-bottom: 0; }
     .hero .hero-grid { display: block; position: relative; max-width: none; padding-inline: 0; }
+    /* Jan 1: Frank's extended pair. Full width, fills the first screen at about the live zoom; the real kitchen
+       shows on the left under a light shade, and the bottom fades into the video band. */
     .hero-frame::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
-      background: linear-gradient(90deg, rgba(30, 22, 16, .92) 0%, rgba(30, 22, 16, .78) 28%, rgba(30, 22, 16, .35) 44%, rgba(30, 22, 16, 0) 54%); }
-    /* Live framing (Dec 18, zoomed out 15%): the photo sits against the right edge and fades into the dark ground.
-       Jan 1: anchored to the bottom so a little roof is trimmed, and the bottom fades into the video band below. */
+      background: linear-gradient(90deg, rgba(30, 22, 16, .72) 0%, rgba(30, 22, 16, .55) 28%, rgba(30, 22, 16, .15) 44%, rgba(30, 22, 16, 0) 54%); }
     .hero-frame { background: var(--honey); }
-    .hero-viz :global(.reveal) { aspect-ratio: auto; width: 85%; margin-left: auto; height: calc(clamp(520px, calc(100svh - 120px), 920px) * .85); border: 0; border-radius: 0; box-shadow: none;
-      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%), linear-gradient(180deg, #000 80%, transparent 100%); -webkit-mask-composite: source-in;
-      mask-image: linear-gradient(90deg, transparent 0, #000 22%), linear-gradient(180deg, #000 80%, transparent 100%); mask-composite: intersect; }
-    .hero-viz :global(.reveal img) { object-position: 50% 100%; }
+    .hero-viz :global(.reveal) { aspect-ratio: auto; width: 100%; height: clamp(520px, calc(100svh - 79px), 1200px); border: 0; border-radius: 0; box-shadow: none;
+      -webkit-mask-image: linear-gradient(180deg, #000 84%, transparent 100%); mask-image: linear-gradient(180deg, #000 84%, transparent 100%); }
+    .hero-viz :global(.reveal img) { object-position: 50% 60%; }
     .hero-copy { position: absolute; z-index: 4; top: 50%; transform: translateY(-50%); left: 0; right: 0; margin-inline: auto; max-width: var(--max); padding-left: var(--gutter); padding-right: var(--gutter-r); grid-template-columns: minmax(0, min(500px, 40vw)); pointer-events: none; }
     .hero-copy a { pointer-events: auto; }
     .hero-copy .display { text-shadow: 0 2px 18px rgba(0, 0, 0, .5); font-size: clamp(2.4rem, 4.4vw, 4.2rem); }
@@ -323,7 +322,7 @@ const V = (n: string) => `/video/loops/${n}`;
     .hero-frame { margin-inline: 0; }
     .hero-frame::after { content: ""; position: absolute; inset: 0 0 auto 0; border-radius: 14px 14px 0 0; height: 48%; z-index: 3; pointer-events: none; background: linear-gradient(180deg, rgba(30, 22, 16, .88) 0%, rgba(30, 22, 16, .55) 55%, rgba(30, 22, 16, 0) 100%); }
     .hero-viz :global(.reveal) { aspect-ratio: auto; height: calc((100svh - 128px) * .82); min-height: 420px; max-height: 640px; border: 0; border-radius: 14px; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
-    .hero-viz :global(.reveal img) { object-position: 62% 60%; }
+    .hero-viz :global(.reveal img) { object-position: 66% 50%; }
     .hero-viz :global(.r-tag) { display: none; }
     .illus-note { right: 12px; bottom: 10px; font-size: .62rem; }
     .viz-cap { margin-top: 24px; gap: 12px; }
