@@ -31,7 +31,7 @@ const vizSys = p.systems.some((x) => /hybrid/i.test(x)) ? 'hybrid' : p.systems.s
 const vizName = { hybrid: 'the Hybrid', clearfold: 'Clearfold', hexfold: 'Hexfold folding screens', fixed: 'Fixed Screen' }[vizSys];
 ---
 <Base
-  title={`${p.city} ${p.title} | AE Projects`}
+  title={`${p.title.charAt(0).toUpperCase() + p.title.slice(1)} in ${p.city}, TX | AE Projects`}
   description={`${p.title} in ${p.city}, TX with ${p.systems.join(' and ').toLowerCase()}. Built in Houston, installed by our crew.`}
   crumbs={crumbs}
   schema={[ld]}

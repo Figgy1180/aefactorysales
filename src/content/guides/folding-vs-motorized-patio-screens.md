@@ -1,10 +1,10 @@
 ---
-title: Folding vs motorized retractable patio screens
-seoTitle: "Folding vs Motorized Patio Screens: Houston Prices (2026)"
+title: Motorized patio screens vs folding screens in Houston
+seoTitle: "Motorized Patio Screens in Houston: Cost vs Folding (2026)"
 description: How folding retractable screens like Hexfold compare with motorized roll-down screens on price, upkeep, wind and size, with real Houston prices.
 answer: "Motorized roll-down screens run about $40 to $45 per sq ft of opening in Houston. A folding retractable screen like Hexfold starts at $28 per sq ft installed, opens by hand, and has no motor, wiring or remote to maintain. Motorized screens win on push-button convenience; folding screens win on price and on having less to break."
 published: "2026-11-05"
-updated: "2026-11-05"
+updated: "2027-01-01"
 related:
   - { label: Hexfold retractable screens, href: /patio-screens/hexfold/ }
   - { label: Patio enclosure pricing, href: /pricing/ }
